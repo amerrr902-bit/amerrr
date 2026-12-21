@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Media Pembelajaran Kelas III</title>
+<meta name="claude:search" content="Aplikasi media pembelajaran Kelas III SD untuk guru di laptop: dashboard mapel, materi berbentuk slide presentasi, LKPD yang bisa diisi dan disimpan, serta evaluasi 20 soal dengan penilaian otomatis. Mirip PowerPoint interaktif dan e-learning sekolah dasar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#f2f6f3;--card:#fff;--ink:#17302a;--mut:#58706a;--pri:#1d5fa8;--pri2:#e4eefa;--acc:#f2b134;--ok:#17754a;--bad:#b83a2e;--line:#d3dfd9;--side:#123d33;--sink:#e8f4ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b18;--card:#172622;--ink:#e6f1ec;--mut:#9db5ad;--pri:#6aa8f0;--pri2:#1c2f45;--line:#2b4039;--side:#0a2820;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b18;--card:#172622;--ink:#e6f1ec;--mut:#9db5ad;--pri:#6aa8f0;--pri2:#1c2f45;--line:#2b4039;--side:#0a2820;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{background:var(--side);color:var(--sink);padding:20px 14px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.side h1{font-size:17px;line-height:1.3;margin:0 0 2px;font-weight:800}.side small{opacity:.8;display:block;margin-bottom:14px}
+.side button{background:none;border:0;color:inherit;text-align:left;padding:11px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.side button:hover,.side button.on{background:rgba(255,255,255,.14)}
+.side button.on{box-shadow:inset 4px 0 var(--acc)}
+.main{padding:28px 36px;min-width:0}
+h2{font-size:28px;margin:0 0 6px;font-weight:800}h3{margin:18px 0 6px}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left}
+button.card{cursor:pointer;width:100%}button.card:hover{border-color:var(--pri)}
+.card .ic{font-size:38px}.tag{font-size:13px;color:var(--mut)}
+.menu3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.menu3 .card{border-left:6px solid var(--acc)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:800;cursor:pointer;min-height:44px}
+.btn.alt{background:var(--pri2);color:var(--pri)}.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{background:var(--bg)}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 44px;min-height:56vh;font-size:23px;line-height:1.5;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateX(14px)}}
+.slide h2{color:var(--pri);font-size:36px}
+.stage:fullscreen{padding:24px;display:flex;flex-direction:column;justify-content:center}
+.stage:fullscreen .slide{font-size:30px;min-height:70vh}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.prog{flex:1;height:8px;background:var(--line);border-radius:6px;min-width:120px}.prog i{display:block;height:100%;background:var(--acc);border-radius:6px}
+table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid var(--line);padding:8px 14px;text-align:center}th{background:var(--pri2)}
+.pv{display:flex;gap:12px}.pv div{flex:1;padding:14px;border-radius:10px;text-align:center;font-weight:800;color:#17302a}
+details{background:var(--pri2);border-radius:8px;padding:8px 14px;margin:10px 0}summary{cursor:pointer;font-weight:800}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+input[type=text],textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+td input{width:90px;text-align:center}
+textarea{min-height:84px}
+label{font-weight:700;display:block;margin:12px 0 4px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:18px}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.nums button{width:42px;height:42px;border-radius:8px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:800}
+.nums .done{background:var(--pri);color:#fff;border-color:var(--pri)}.nums .cur{outline:3px solid var(--acc)}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+.score{font-size:54px;font-weight:800;color:var(--pri)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--side);color:#fff;padding:10px 16px;border-radius:8px}
+.hint{font-size:14px;color:var(--mut);margin-top:auto}
+.kunci{border-left:5px solid var(--acc);padding:6px 12px;margin:8px 0;background:var(--pri2);border-radius:6px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.side{position:static;max-height:none;flex-direction:row;flex-wrap:wrap}.main{padding:16px}.menu3,.cols{grid-template-columns:1fr}.slide{padding:20px;font-size:19px}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+@page{size:A4;margin:15mm}
+@media print{.side,.noprint,.bar,.toast{display:none!important}.wrap{display:block}body{background:#fff;color:#000;font-size:12pt}.main{padding:0}.card,.slide{border:1px solid #999}textarea{min-height:60px}}
+</style></head><body><div class="wrap"><nav class="side" id="side" aria-label="Navigasi utama"></nav><main class="main" id="main"></main></div>
+<script>
+/* ===== KONFIGURASI (ubah di sini) ===== */
+let SEKOLAH="SD NEGERI 2 KALAPAGUNUNG", TA="2026/2027", JUDUL="MEDIA PEMBELAJARAN KELAS III";
+/* ===== DAFTAR MAPEL & BAB (sesuai PDF TP) ===== */
+const SUBJ=[
+{id:"bin",n:"Bahasa Indonesia",i:"📖",b:["Kawan Seiring","Yuk, Berpendapat!","Pribadi yang Hebat","Menyelamatkan Lingkungan"]},
+{id:"big",n:"Bahasa Inggris",i:"🔤",b:["My Self","My Family","My Family Time","My School","My Classroom","My Teachers"]},
+{id:"ipas",n:"IPAS",i:"🔬",b:["Mari Kenali Hewan di Sekitar Kita","Ayo, Mengenal Siklus pada Makhluk Hidup","Hidup Bersama Alam","Berkenalan dengan Energi","Aku dan Lingkungan Sekitarku","Aku Bagian dari Masyarakat","Cerita dari Kampung Halaman","Bentang Alam Indonesia"]},
+{id:"mat",n:"Matematika",i:"🧮",b:["Bilangan Cacah sampai 1.000","Kalimat Matematika","Pengukuran Panjang dan Berat","Unsur-Unsur Bangun Datar","Penyajian Data dalam Tabel"]},
+{id:"pjok",n:"PJOK",i:"🏃",b:["Gerak lokomotor, non-lokomotor, dan manipulatif dasar","Aturan keselamatan saat aktivitas fisik","Pembiasaan hidup bersih dan sehat"]},
+{id:"pai",n:"Pendidikan Agama Islam",i:"🕌",b:["Doa harian dan pembiasaan ibadah sesuai keyakinan","Adab terhadap orang tua, guru, dan teman","Nilai jujur, disiplin, dan tanggung jawab","Kisah teladan tokoh agama untuk penguatan karakter"]},
+{id:"pnc",n:"Pendidikan Pancasila",i:"🦅",b:["Aku Anak Indonesia","Aku Patuh Aturan","Berbeda itu Indah","Ayo Mengenal Pancasila"]},
+{id:"srp",n:"Seni Rupa",i:"🎨",b:["Seni Rupa di Sekitarku","Bicara Tentang Karya","Berkreasi dengan Warna","Kisah Gunting dan Tempel","Eksplorasi Membuat Bentuk 3 Dimensi: Hewan di Sekitarku"]}];
+let TOTALBAB=SUBJ.reduce((a,s)=>a+s.b.length,0);
+SUBJ.forEach(s=>s.ids=s.b.map((_,i)=>String(i+1)));
+
+/* ===== DATA KONTEN PER BAB: kunci "idmapel-nomorbab". Tambah bab baru cukup menambah objek di sini ===== */
+const RUBRIK_U="4 = tepat, lengkap, jelas | 3 = tepat tetapi kurang lengkap | 2 = sebagian benar | 1 = salah tetapi ada usaha | 0 = kosong";
+const CONTENT={
+"mat-1":{
+tp:["Membaca, menulis, dan menentukan nilai tempat bilangan cacah sampai 1.000.","Membandingkan dan mengurutkan bilangan cacah sampai 1.000.","Menjumlahkan, mengurangkan, mengalikan, dan membagi bilangan cacah sampai 100."],
+slides:[
+["Tujuan Pembelajaran",`<div class="cols"><ol><li>Membaca, menulis, dan menentukan nilai tempat bilangan sampai 1.000</li><li>Membandingkan dan mengurutkan bilangan sampai 1.000</li><li>Menjumlahkan, mengurangkan, mengalikan, dan membagi sampai 100</li></ol><div style="font-size:90px;text-align:center">🔢</div></div>`],
+["Pertanyaan Pemantik",`<div class="cols"><div>Di kantin ada <b>345</b> bungkus kerupuk. Di warung sebelah ada <b>354</b> bungkus.<br><br>Bagaimana cara membaca 345? Mana yang lebih banyak?<br><i>Diskusikan 1 menit dengan teman sebangku.</i></div><div style="font-size:90px;text-align:center">🍘</div></div>`],
+["Membaca dan Menulis Bilangan",`<table><tr><th>Angka</th><th>Dibaca</th></tr><tr><td>207</td><td>dua ratus tujuh</td></tr><tr><td>340</td><td>tiga ratus empat puluh</td></tr><tr><td>615</td><td>enam ratus lima belas</td></tr><tr><td>1.000</td><td>seribu</td></tr></table>Ditulis dengan <b>angka</b>, dibaca dengan <b>kata</b>.`],
+["Nilai Tempat",`Bilangan <b>482</b> terdiri dari tiga tempat:<div class="pv" style="margin:14px 0"><div style="background:#f7c6c0">4<br><small>Ratusan = 400</small></div><div style="background:#fbe39a">8<br><small>Puluhan = 80</small></div><div style="background:#bfe3c9">2<br><small>Satuan = 2</small></div></div>10 satuan = 1 puluhan. 10 puluhan = 1 ratusan. 10 ratusan = 1 ribuan.`],
+["Bentuk Panjang",`<b>482 = 400 + 80 + 2</b><br><b>706 = 700 + 0 + 6</b> (puluhannya kosong, ditulis 0)<br><details><summary>Aktivitas: berapa nilai angka 7 pada 374?</summary>Angka 7 ada di tempat puluhan, jadi nilainya <b>70</b>.</details>`],
+["Aktivitas dengan Lidi",`<div class="cols"><div>Ikat 10 lidi menjadi 1 ikat (puluhan). Ikat 10 ikat menjadi 1 bundel besar (ratusan).<br>Tunjukkan bilangan <b>235</b>: berapa bundel, ikat, dan lidi lepas?<details><summary>Lihat jawaban</summary>2 bundel, 3 ikat, 5 lidi lepas.</details></div><div style="font-size:80px;text-align:center">🥢</div></div>`],
+["Membandingkan Bilangan",`Bandingkan dari tempat <b>paling kiri</b>: ratusan dulu, lalu puluhan, lalu satuan.<br><b>372 &gt; 327</b> karena ratusannya sama, puluhan 7 lebih besar dari 2.
+<svg viewBox="0 0 600 90" width="100%" role="img" aria-label="Garis bilangan 300 sampai 400 dengan titik 327 dan 372"><line x1="20" y1="45" x2="580" y2="45" stroke="currentColor" stroke-width="3"/><text x="20" y="80" font-size="16" fill="currentColor">300</text><text x="560" y="80" font-size="16" fill="currentColor">400</text><circle cx="171" cy="45" r="9" fill="#f2b134"/><text x="171" y="25" text-anchor="middle" font-size="18" fill="currentColor">327</text><circle cx="423" cy="45" r="9" fill="#1d5fa8"/><text x="423" y="25" text-anchor="middle" font-size="18" fill="currentColor">372</text></svg>Makin ke kanan, makin besar.`],
+["Mengurutkan Bilangan",`Urutkan 215, 251, 125 dari <b>terkecil</b>:<table><tr><th>Ratusan</th><td>2</td><td>2</td><td>1</td></tr><tr><th>Bilangan</th><td>215</td><td>251</td><td>125</td></tr></table>Yang ratusannya paling kecil lebih dulu: <b>125, 215, 251</b>. Dari terbesar: <b>251, 215, 125</b>.`],
+["Menjumlah dan Mengurang (sampai 100)",`<div class="cols"><div><b>48 + 27</b>: 8 + 7 = 15, tulis 5, simpan 1. 4 + 2 + 1 = 7. Hasil <b>75</b>.<br><b>71 − 26</b>: 1 tidak cukup dikurangi 6, pinjam 1 puluhan, 11 − 6 = 5. 6 − 2 = 4. Hasil <b>45</b>.</div><pre style="font-size:28px;margin:0">  48<br>+ 27<br>────<br>  75</pre></div>`],
+["Mengalikan dan Membagi (sampai 100)",`<svg viewBox="0 0 300 80" width="300" role="img" aria-label="4 kelompok, masing-masing 6 titik"><g fill="#1d5fa8">${[0,1,2,3].map(k=>[0,1,2,3,4,5].map(j=>`<circle cx="${20+j*14+k*72}" cy="40" r="5"/>`).join("")).join("")}</g></svg><br><b>4 × 6 = 24</b> (4 kelompok, tiap kelompok 6). Kebalikannya: <b>24 : 4 = 6</b>.<details><summary>Aktivitas: 5 × 8 = ? lalu 40 : 5 = ?</summary>40, lalu 8.</details>`],
+["Kesalahan yang Sering Terjadi",`<ul><li>"Tiga ratus lima" ditulis 3005. <b>Benar: 305.</b></li><li>Membandingkan satuan lebih dulu. <b>Mulai dari ratusan.</b></li><li>Lupa menyimpan saat menjumlah. <b>Tulis angka simpanan kecil di atas.</b></li></ul>`],
+["Rangkuman",`<ol><li>Bilangan 3 angka punya ratusan, puluhan, satuan.</li><li>Nilai angka tergantung tempatnya.</li><li>Bandingkan mulai dari tempat paling kiri.</li><li>Urutkan dengan membandingkan satu per satu.</li><li>Jumlah dan kurang: mulai dari satuan, simpan atau pinjam.</li><li>Kali dan bagi saling berkebalikan.</li></ol>`]],
+lkpd:{judul:"Menjelajah Bilangan dengan Lidi dan Tabel",tujuan:"Menentukan nilai tempat, membandingkan, mengurutkan, dan menghitung bilangan dengan benar.",alat:"Kertas, pensil, 30 batang lidi atau tutup botol bersih, karet gelang.",langkah:["Siapkan alat bahan. Kerjakan berpasangan.","Wujudkan tiap bilangan pada tabel dengan lidi (ikat 10 lidi = 1 puluhan).","Isi tabel, lalu jawab pertanyaan."],
+blok:[{t:"grid",head:["Bilangan","Ratusan","Puluhan","Satuan"],rows:["356","708","190"]},
+{t:"q",id:"q1",l:"Isi dengan &lt;, &gt;, atau =:  356 ... 365"},
+{t:"a",id:"q2",l:"Urutkan dari terkecil: 356, 635, 365"},
+{t:"a",id:"q3",l:"Pak Dadan punya 53 mangga, lalu membeli 29 lagi. Tulis kalimat matematika dan hasilnya."},
+{t:"a",id:"q4",l:"Refleksi: bagian mana yang paling mudah bagiku? Bagian mana yang masih sulit?"}],
+rubrik:[["Ketepatan jawaban"],["Kelengkapan langkah"],["Kejelasan dan kerapian"]]},
+pg:[
+["Bilangan tiga ratus dua puluh lima ditulis ...",["325","352","235","3025"],0,"Tiga ratus = 3 di ratusan, dua puluh = 2 di puluhan, lima = 5 di satuan: 325."],
+["Nilai angka 7 pada bilangan 872 adalah ...",["7","70","700","7000"],1,"Angka 7 ada di tempat puluhan, nilainya 70."],
+["600 + 40 + 3 = ...",["634","643","6043","364"],1,"6 ratusan, 4 puluhan, 3 satuan = 643."],
+["Tanda yang tepat: 458 ... 485",["&gt;","=","&lt;","+"],2,"Ratusan sama, puluhan 5 lebih kecil dari 8, jadi 458 &lt; 485."],
+["Bilangan terbesar adalah ...",["609","690","906","960"],3,"Ratusan terbesar 9; puluhan 6 lebih besar dari 0, jadi 960."],
+["Urutan dari terkecil ke terbesar: 215, 251, 125, 512 adalah ...",["125, 215, 251, 512","512, 251, 215, 125","215, 125, 251, 512","125, 251, 215, 512"],0,"Bandingkan ratusan lalu puluhan: 125, 215, 251, 512."],
+["36 + 47 = ...",["73","83","93","82"],1,"6 + 7 = 13, tulis 3 simpan 1. 3 + 4 + 1 = 8. Hasil 83."],
+["82 − 35 = ...",["57","53","47","43"],2,"12 − 5 = 7, lalu 7 − 3 = 4. Hasil 47."],
+["7 × 8 = ...",["54","56","64","15"],1,"7 dikali 8 sama dengan 56."],
+["45 : 5 = ...",["8","9","10","40"],1,"5 × 9 = 45, jadi 45 : 5 = 9."]],
+isi:[["Tulis dengan angka: lima ratus tujuh",["507"],"5 ratusan, 0 puluhan, 7 satuan."],["Nilai angka 3 pada 436 adalah ...",["30"],"3 berada di puluhan."],["90 − 58 = ...",["32"],"90 − 58 = 32."],["6 × 9 = ...",["54"],"6 × 9 = 54."],["Bilangan setelah 699 adalah ...",["700"],"699 + 1 = 700."]],
+ur:[["Ahmad punya 48 kelereng, lalu diberi 35 kelereng oleh kakaknya. Berapa kelereng Ahmad sekarang? Tulis kalimat matematikanya.","48 + 35 = 83. Kelereng Ahmad sekarang 83."],
+["Jelaskan cara membandingkan 372 dan 327!","Bandingkan ratusan (sama, 3), lalu puluhan: 7 lebih besar dari 2. Jadi 372 lebih besar dari 327."],
+["Uraikan bilangan 584 menurut nilai tempatnya!","584 = 500 + 80 + 4 (5 ratusan, 8 puluhan, 4 satuan)."],
+["24 buku dibagi sama banyak ke 4 rak. Berapa buku di tiap rak? Tulis caranya.","24 : 4 = 6. Tiap rak berisi 6 buku."],
+["Urutkan 405, 450, 54, 504 dari terbesar dan jelaskan alasannya.","504, 450, 405, 54. 54 hanya dua angka sehingga paling kecil; sisanya dibandingkan dari ratusan lalu puluhan."]]},
+"mat-2":{
+tp:["Menuliskan kalimat matematika penjumlahan dan pengurangan bilangan cacah sampai 100.","Menentukan nilai yang belum diketahui pada kalimat penjumlahan atau pengurangan sampai 100."],
+slides:[
+["Cerita Menjadi Kalimat Matematika",`<div class="cols"><div>Setiap hari kita bertemu cerita tentang jumlah: membeli, menjual, memberi, dan menghabiskan. Di bab ini kamu belajar <b>mengubah cerita menjadi kalimat matematika</b> dan mencari <b>angka yang hilang</b>.</div><div style="font-size:90px;text-align:center">📖➡️➕</div></div>`],
+["Tujuan Pembelajaran",`<ol><li>Menuliskan kalimat matematika penjumlahan dan pengurangan sampai 100</li><li>Menentukan nilai yang belum diketahui pada kalimat penjumlahan atau pengurangan sampai 100</li></ol><p>Di akhir bab, kamu bisa membuat kalimat dari cerita dan mengisi kotak yang kosong dengan benar.</p>`],
+["Pertanyaan Pemantik",`<div class="cols"><div>Bu Tini membawa pisang goreng ke pasar. Pagi hari terjual <b>36</b>, siang hari terjual <b>29</b>.<br><br>Berapa pisang goreng yang terjual? Bagaimana cara menulisnya dengan angka dan tanda?</div><div style="font-size:90px;text-align:center">🍌</div></div>`],
+["Peta Konsep",`<div class="pv" style="margin:20px 0"><div style="background:#cfe3fa">Kalimat matematika</div><div style="background:#fbe39a">Penjumlahan ( + )</div><div style="background:#f7c6c0">Pengurangan ( − )</div><div style="background:#bfe3c9">Nilai yang belum diketahui ( □ )</div></div>Kalimat matematika dibuat dari cerita. Jika ada angka yang belum diketahui, kita tulis dengan kotak □.`],
+["Apa Itu Kalimat Matematika?",`<b>Kalimat matematika</b> adalah kalimat yang ditulis dengan angka dan tanda.<table><tr><th>Tanda</th><th>Nama</th><th>Artinya</th></tr><tr><td>+</td><td>tambah</td><td>menggabungkan</td></tr><tr><td>−</td><td>kurang</td><td>mengambil atau mengurangi</td></tr><tr><td>=</td><td>sama dengan</td><td>hasilnya sama</td></tr></table>Contoh: <b>20 + 5 = 25</b>`],
+["Cerita Penjumlahan",`Ibu membeli <b>25</b> jeruk, lalu membeli <b>18</b> jeruk lagi. Berapa semuanya?<br><br>Kata petunjuk: <i>lagi, ditambah, semua, seluruhnya</i>.<br><div style="font-size:38px;margin:10px 0">🍊🍊🍊 + 🍊🍊 ➜ <b>25 + 18 = 43</b></div>Jadi jeruk Ibu semuanya <b>43</b>.`],
+["Cerita Pengurangan",`Di toko kue ada <b>50</b> kue. Sebanyak <b>23</b> kue terjual. Berapa kue yang tersisa?<br><br>Kata petunjuk: <i>terjual, dimakan, diberikan, tersisa</i>.<br><div style="font-size:38px;margin:10px 0">🧁 ➜ <b>50 − 23 = 27</b></div>Jadi kue yang tersisa <b>27</b>.`],
+["Nilai yang Belum Diketahui",`Kadang ada angka yang <b>hilang</b>. Kita tulis dengan kotak <b>□</b>.<br><br>Ayu punya beberapa kelereng. Ia diberi 15 kelereng, sekarang jumlahnya 40.<div style="font-size:40px;margin:12px 0"><b>□ + 15 = 40</b></div>Pertanyaannya: berapa kelereng Ayu mula-mula?`],
+["Mencari □ pada Penjumlahan",`Penjumlahan dan pengurangan saling berkebalikan.<br><b>□ + 15 = 40</b> ➜ cari dengan <b>40 − 15 = 25</b>.<br><b>Periksa:</b> 25 + 15 = 40 ✔<br><br>Cara: untuk mencari yang hilang pada penjumlahan, <b>kurangkan</b> jumlah dengan angka yang diketahui.`],
+["Mencari □ pada Pengurangan",`<b>60 − □ = 25</b> ➜ 60 − 25 = <b>35</b>. Periksa: 60 − 35 = 25 ✔<br><b>□ − 12 = 30</b> ➜ 30 + 12 = <b>42</b>. Periksa: 42 − 12 = 30 ✔<table><tr><th>Bentuk</th><th>Cara mencari □</th></tr><tr><td>□ + a = b</td><td>b − a</td></tr><tr><td>60 − □ = 25</td><td>60 − 25</td></tr><tr><td>□ − a = b</td><td>b + a</td></tr></table>`],
+["Contoh dalam Kehidupan Sehari-hari",`<ul><li><b>Di sawah:</b> Pak Asep punya 80 ikan di kolam. Ikan terjual, sisanya 47. <b>80 − □ = 47</b>, jadi □ = 33.</li><li><b>Di sekolah:</b> Ada 28 siswa di kelas, 7 siswa datang terlambat. <b>28 + 7 = 35</b>.</li><li><b>Di warung:</b> Bu Tini menjual 36 dan 29 pisang goreng. <b>36 + 29 = 65</b>.</li></ul>`],
+["Contoh Soal dan Pembahasan",`Rani punya beberapa kelereng. Ia diberi kakak 24 kelereng, jumlahnya menjadi 70. Berapa kelereng Rani mula-mula?<ol><li>Misalkan mula-mula □. Kalimat: <b>□ + 24 = 70</b></li><li>Cari □: 70 − 24 = <b>46</b></li><li>Periksa: 46 + 24 = 70 ✔</li></ol>Jawab: kelereng Rani mula-mula <b>46</b>.`],
+["Aktivitas Belajar: Kartu Angka",`Bekerja berkelompok 4 orang. Buat kartu angka 10–50 dan kartu tanda + − =.<ol><li>Ambil 2 kartu angka dan satu kartu tanda.</li><li>Buat satu cerita pendek dari kalimat itu.</li><li>Tutup satu angka dengan kotak □, lalu minta kelompok lain mencarinya.</li></ol><details><summary>Contoh hasil</summary>Kartu 35, 20, +. Cerita: 35 buku ditambah 20 buku. 35 + 20 = 55. Tutup 20: 35 + □ = 55, □ = 20.</details>`],
+["Latihan Pemahaman",`Cari nilai □. Kerjakan dulu, lalu buka jawabannya.<ol><li>34 + □ = 90<details><summary>Jawaban</summary>90 − 34 = <b>56</b></details></li><li>□ − 28 = 41<details><summary>Jawaban</summary>41 + 28 = <b>69</b></details></li><li>75 − □ = 39<details><summary>Jawaban</summary>75 − 39 = <b>36</b></details></li></ol>`],
+["Rangkuman dan Refleksi",`<b>Rangkuman:</b><ol><li>Kalimat matematika memakai angka dan tanda + − =.</li><li>Kata semua dan lagi biasanya berarti tambah.</li><li>Kata terjual dan sisa biasanya berarti kurang.</li><li>Angka yang hilang ditulis □.</li><li>Cari □ dengan operasi kebalikan, lalu periksa.</li></ol><b>Refleksi:</b> Bagian apa yang paling mudah bagimu? Apa yang masih membuatmu bingung?`],
+["Kuis Singkat",`Jawab dalam hati, lalu cek.<ol><li>23 + □ = 50<details><summary>Cek</summary><b>27</b></details></li><li>90 − □ = 65<details><summary>Cek</summary><b>25</b></details></li><li>□ + 45 = 100<details><summary>Cek</summary><b>55</b></details></li></ol>Hebat! Lanjutkan ke LKPD dan Evaluasi.`]],
+lkpd:{judul:"Cerita Menjadi Kalimat Matematika",tujuan:"Menulis kalimat matematika dari cerita dan menemukan angka yang belum diketahui. Ringkasan: kalimat memakai tanda + − =; angka yang hilang ditulis □ dan dicari dengan operasi kebalikan.",alat:"Kertas, pensil, 20 kartu angka atau tutup botol bersih.",langkah:["Baca setiap cerita dengan teliti.","Tentukan operasinya (+ atau −), lalu tulis kalimat dan hasilnya.","Kerjakan bagian kotak □, lalu periksa jawabanmu dengan operasi kebalikan."],
+blok:[{t:"grid",head:["Cerita","Operasi","Kalimat","Hasil"],rows:["Ada 34 bola, ditambah 25 bola","Ada 70 buku, dipinjam 28 buku","Ada 46 pensil, dibeli 37 pensil lagi"]},
+{t:"q",id:"q1",l:"Isi kotak: 36 + □ = 81"},{t:"q",id:"q2",l:"Isi kotak: □ − 19 = 44"},
+{t:"a",id:"q3",l:"Nadia punya beberapa stiker. Ibu memberi 18 stiker, jumlahnya jadi 61. Tulis kalimat dengan kotak dan temukan nilainya."},
+{t:"a",id:"q4",l:"Buat satu cerita pendek dari kalimat 85 − 30 = 55."},
+{t:"a",id:"q5",l:"Kesimpulan: tulis cara mencari angka yang hilang menurut kalimatmu sendiri."},
+{t:"a",id:"q6",l:"Refleksi: bagian mana yang sudah kupahami dan bagian mana yang masih sulit?"}],
+rubrik:[["Ketepatan kalimat dan hasil"],["Kelengkapan langkah dan pemeriksaan"],["Kejelasan cerita dan kesimpulan"]]},
+pg:[
+["Ada 30 buku, lalu ditambah 12 buku. Kalimat matematika yang tepat adalah ...",["30 − 12 = 18","30 + 12 = 42","12 − 30 = 18","30 + 12 = 18"],1,"Ditambah berarti penjumlahan: 30 + 12 = 42."],
+["Dina punya 65 permen, lalu memberikan 20 permen. Kalimat yang tepat adalah ...",["65 + 20 = 85","65 − 20 = 45","20 − 65 = 45","65 − 20 = 85"],1,"Memberikan berarti berkurang: 65 − 20 = 45."],
+["Kalimat matematika yang benar adalah ...",["25 + 30 = 55","40 − 15 = 20","18 + 18 = 32","60 − 10 = 40"],0,"25 + 30 = 55 benar. 40 − 15 = 25, 18 + 18 = 36, 60 − 10 = 50."],
+["Nilai □ pada □ + 22 = 50 adalah ...",["18","28","38","72"],1,"50 − 22 = 28. Periksa: 28 + 22 = 50."],
+["Nilai □ pada □ − 14 = 30 adalah ...",["16","34","44","54"],2,"Pada pengurangan yang □ di depan, gunakan tambah: 30 + 14 = 44."],
+["Nilai □ pada 80 − □ = 35 adalah ...",["35","45","55","115"],1,"80 − 35 = 45. Periksa: 80 − 45 = 35."],
+["Toko punya 60 telur. Beberapa laku, tersisa 38. Kalimat dengan kotaknya adalah ...",["60 + □ = 38","60 − □ = 38","□ − 38 = 60","38 − □ = 60"],1,"Telur berkurang karena laku, jadi 60 − □ = 38."],
+["Untuk mencari □ pada □ + 25 = 70, caranya ...",["70 + 25","70 − 25","25 − 70","70 × 25"],1,"Operasi kebalikan dari tambah adalah kurang: 70 − 25."],
+["Rafi punya 45 kelereng. Setelah diberi kakak, jumlahnya 72. Kelereng dari kakak ada ...",["17","27","37","117"],1,"45 + □ = 72, jadi □ = 72 − 45 = 27."],
+["Jika □ + 18 = 18 + 32, maka nilai □ adalah ...",["18","32","50","14"],1,"Urutan penjumlahan boleh ditukar, jadi □ = 32."]],
+isi:[["Tulis kalimat matematika: 45 ditambah 30 sama dengan 75 ...",["45+30=75","30+45=75"],"45 + 30 = 75."],["29 + □ = 71, maka □ = ...",["42"],"71 − 29 = 42."],["□ − 33 = 25, maka □ = ...",["58"],"25 + 33 = 58."],["90 − □ = 54, maka □ = ...",["36"],"90 − 54 = 36."],["67 + 25 = ...",["92"],"7 + 5 = 12, tulis 2 simpan 1. 6 + 2 + 1 = 9. Hasil 92."]],
+ur:[["Ibu membeli 38 mangga dan 27 jeruk. Berapa buah semuanya? Tulis kalimat matematikanya.","38 + 27 = 65. Buah Ibu semuanya 65."],
+["Di aula ada 72 kursi. Sebagian dipakai, sisanya 45. Tulis kalimat dengan kotak dan temukan nilainya.","72 − □ = 45. □ = 72 − 45 = 27. Kursi yang dipakai 27."],
+["Jelaskan cara mencari nilai □ pada □ + 36 = 80 dan cara memeriksanya.","Pakai operasi kebalikan: 80 − 36 = 44. Periksa: 44 + 36 = 80, jadi benar."],
+["Nadia punya beberapa stiker. Ibu memberi 18 stiker sehingga jumlahnya 61. Berapa stiker Nadia mula-mula?","□ + 18 = 61. □ = 61 − 18 = 43. Stiker mula-mula 43."],
+["Buat satu soal cerita dari kalimat 85 − 30 = 55 dan jelaskan arti angka 55.","Contoh: ada 85 siswa, 30 siswa pulang. 55 adalah siswa yang masih tinggal."]]},
+"mat-3":{
+tp:["Mengukur panjang serta berat benda menggunakan satuan baku.","Menentukan hubungan antarsatuan baku panjang dan berat."],
+slides:[
+["Mengukur Panjang dan Berat",`<div class="cols"><div>Berapa panjang pensilmu? Berapa berat tas sekolahmu? Untuk menjawabnya kita perlu <b>mengukur</b> dengan satuan yang sama dan pasti, yaitu <b>satuan baku</b>.</div><div style="font-size:80px;text-align:center">📏⚖️</div></div>`],
+["Tujuan Pembelajaran",`<ol><li>Mengukur panjang dan berat benda memakai satuan baku</li><li>Menentukan hubungan antarsatuan baku panjang dan berat</li></ol>Kamu akan memakai penggaris, meteran, dan timbangan, lalu mengubah satuan dengan benar.`],
+["Pertanyaan Pemantik",`Rani mengukur meja dengan <b>jengkal</b>: 6 jengkal. Dito mengukur meja yang sama: 7 jengkal.<br><br>Mengapa hasilnya berbeda? Bagaimana agar hasil ukur semua orang sama?<br><i>Diskusikan dengan teman sebangku.</i>`],
+["Peta Konsep",`<div class="pv" style="margin:18px 0"><div style="background:#cfe3fa">Mengukur</div><div style="background:#fbe39a">Panjang: cm, m, km</div><div style="background:#bfe3c9">Berat: g, kg</div><div style="background:#f7c6c0">Hubungan antarsatuan</div></div>Satuan baku membuat hasil ukur sama bagi semua orang.`],
+["Satuan Tidak Baku dan Baku",`<table><tr><th></th><th>Tidak baku</th><th>Baku</th></tr><tr><td>Panjang</td><td>jengkal, hasta, langkah</td><td>cm, m, km</td></tr><tr><td>Berat</td><td>segenggam, sebakul</td><td>g, kg</td></tr><tr><td>Hasil</td><td>bisa berbeda</td><td>sama untuk semua</td></tr></table><b>Satuan baku</b> adalah satuan ukuran yang sudah disepakati.`],
+["Mengukur Panjang dengan Penggaris (cm)",`Letakkan angka <b>0</b> tepat di pangkal benda. Baca angka di ujung benda.<svg viewBox="0 0 540 110" width="100%" role="img" aria-label="Pensil sepanjang 9 cm pada penggaris"><rect x="20" y="10" width="360" height="26" rx="4" fill="#f2b134"/><polygon points="380,10 400,23 380,36" fill="#c58a14"/><line x1="20" y1="60" x2="500" y2="60" stroke="currentColor" stroke-width="2"/>${[...Array(13).keys()].map(i=>`<line x1="${20+i*40}" y1="60" x2="${20+i*40}" y2="${i%1===0?78:70}" stroke="currentColor" stroke-width="2"/><text x="${20+i*40}" y="98" text-anchor="middle" font-size="15" fill="currentColor">${i}</text>`).join("")}</svg>Pensil di atas panjangnya <b>9 cm</b>.`],
+["Satuan Meter dan Kilometer",`<ul><li><b>cm</b> (sentimeter): benda kecil, misalnya pensil dan buku.</li><li><b>m</b> (meter): benda lebih panjang, misalnya tinggi pintu dan panjang kelas. Alatnya <b>meteran</b>.</li><li><b>km</b> (kilometer): jarak jauh, misalnya rumah ke kota. Alatnya biasanya ditunjukkan pada <b>papan jarak</b> di jalan.</li></ul>`],
+["Hubungan Satuan Panjang",`<table><tr><th>Satuan</th><th>Sama dengan</th></tr><tr><td>1 cm</td><td>10 mm (milimeter)</td></tr><tr><td>1 m</td><td>100 cm</td></tr><tr><td>1 km</td><td>1.000 m</td></tr></table>Contoh: <b>3 m = 3 × 100 = 300 cm</b> dan <b>2 km = 2 × 1.000 = 2.000 m</b>.<br>Dari kecil ke besar: <b>dibagi</b>. 500 cm = 500 : 100 = <b>5 m</b>.`],
+["Mengukur Berat (g dan kg)",`<div class="cols"><div>Berat diukur dengan <b>timbangan</b>.<ul><li><b>g</b> (gram): benda ringan, misalnya apel dan buku tulis.</li><li><b>kg</b> (kilogram): benda lebih berat, misalnya beras dan tas.</li></ul></div><div style="font-size:90px;text-align:center">⚖️</div></div>`],
+["Hubungan Satuan Berat",`<b>1 kg = 1.000 g</b><br><br>4 kg = 4 × 1.000 = <b>4.000 g</b><br>3.000 g = 3.000 : 1.000 = <b>3 kg</b><br><br>Menjumlah: 2 kg + 500 g = 2.000 g + 500 g = <b>2.500 g</b> (samakan satuannya dulu).`],
+["Contoh dalam Kehidupan Sehari-hari",`<ul><li><b>Di pasar:</b> Ibu membeli beras 5 kg dan gula 500 g.</li><li><b>Di rumah:</b> Tinggi pintu sekitar 2 m, panjang pensil 15 cm.</li><li><b>Di jalan:</b> Papan menunjukkan jarak ke kota 12 km.</li><li><b>Di sekolah:</b> Panjang lapangan diukur dengan meteran.</li></ul>`],
+["Contoh Soal dan Pembahasan",`Tali panjangnya 3 m. Dipotong 120 cm. Berapa cm sisanya?<ol><li>Samakan satuan: 3 m = 300 cm</li><li>Kurangkan: 300 − 120 = <b>180</b></li></ol>Jawab: sisa tali <b>180 cm</b>.<br>Periksa: 180 + 120 = 300 ✔`],
+["Aktivitas Belajar: Ukur Benda di Kelas",`Kelompok 4 orang. Ukur 3 benda (buku, pensil, lebar meja) dengan penggaris, lalu isi tabel di LKPD.<ol><li>Tebak panjangnya lebih dulu.</li><li>Ukur dengan penggaris.</li><li>Bandingkan tebakan dan hasil ukur.</li></ol><details><summary>Tanya diskusi</summary>Siapa tebakan terdekat? Mengapa mengukur lebih akurat daripada menebak?</details>`],
+["Latihan Pemahaman",`Kerjakan dulu, lalu buka jawabannya.<ol><li>5 m = ... cm<details><summary>Jawaban</summary><b>500 cm</b></details></li><li>6.000 g = ... kg<details><summary>Jawaban</summary><b>6 kg</b></details></li><li>1 kg gula + 250 g garam = ... g<details><summary>Jawaban</summary>1.000 + 250 = <b>1.250 g</b></details></li></ol>`],
+["Rangkuman dan Refleksi",`<ol><li>Satuan baku sama untuk semua orang.</li><li>Panjang: cm, m, km. Berat: g, kg.</li><li>1 m = 100 cm, 1 km = 1.000 m.</li><li>1 kg = 1.000 g.</li><li>Besar ke kecil dikali, kecil ke besar dibagi.</li><li>Samakan satuan sebelum menjumlah atau mengurangkan.</li></ol><b>Refleksi:</b> Benda apa di rumahmu yang ingin kamu ukur? Pakai satuan apa?`],
+["Kuis Singkat",`<ol><li>2 km = ... m<details><summary>Cek</summary><b>2.000</b></details></li><li>800 cm = ... m<details><summary>Cek</summary><b>8</b></details></li><li>Alat untuk mengukur berat?<details><summary>Cek</summary><b>Timbangan</b></details></li></ol>`]],
+lkpd:{judul:"Mengukur Benda di Sekitarku",tujuan:"Mengukur panjang benda dengan satuan baku dan mengubah satuan panjang dan berat. Ringkasan: 1 m = 100 cm, 1 km = 1.000 m, 1 kg = 1.000 g.",alat:"Penggaris 30 cm, meteran jika ada, buku tulis, pensil, kertas.",langkah:["Tebak panjang tiap benda, lalu ukur dengan penggaris.","Tulis hasilnya dalam cm pada tabel.","Kerjakan pertanyaan perubahan satuan."],
+blok:[{t:"grid",head:["Benda","Tebakan (cm)","Hasil ukur (cm)","Selisih"],rows:["Panjang buku tulis","Panjang pensil","Lebar meja"]},
+{t:"q",id:"q1",l:"3 m = ... cm"},{t:"q",id:"q2",l:"7.000 g = ... kg"},
+{t:"a",id:"q3",l:"Ibu membeli 2 kg tepung dan 750 g gula. Berapa gram semuanya? Tulis langkahnya."},
+{t:"a",id:"q4",l:"Mengapa kita memakai satuan baku, bukan jengkal?"},
+{t:"a",id:"q5",l:"Kesimpulan: tulis hubungan satuan panjang dan berat yang kamu pelajari."},
+{t:"a",id:"q6",l:"Refleksi: bagian mana yang sudah kupahami dan mana yang masih sulit?"}],
+rubrik:[["Ketepatan pengukuran dan hitungan"],["Kelengkapan tabel dan langkah"],["Kejelasan penjelasan dan kesimpulan"]]},
+pg:[
+["Satuan baku yang dapat dipakai untuk mengukur panjang meja adalah ...",["jengkal","hasta","sentimeter","langkah"],2,"Sentimeter adalah satuan baku; yang lain tidak baku."],
+["Alat yang dipakai untuk mengukur berat benda adalah ...",["timbangan","penggaris","meteran","jam"],0,"Berat diukur dengan timbangan."],
+["1 meter sama dengan ... sentimeter.",["10","100","1.000","50"],1,"1 m = 100 cm."],
+["1 kilometer sama dengan ... meter.",["100","500","1.000","10.000"],2,"1 km = 1.000 m."],
+["1 kilogram sama dengan ... gram.",["10","100","1.000","10.000"],2,"1 kg = 1.000 g."],
+["Pangkal pensil di angka 2 penggaris dan ujungnya di angka 11. Panjang pensil adalah ...",["11 cm","13 cm","9 cm","2 cm"],2,"Panjang = 11 − 2 = 9 cm."],
+["4 m = ... cm",["40","400","4.000","44"],1,"4 × 100 = 400."],
+["3.000 g = ... kg",["3","30","300","30.000"],0,"3.000 : 1.000 = 3."],
+["Hal yang paling cocok diukur dengan kilometer adalah ...",["tinggi pintu","panjang buku","jarak rumah ke kota","panjang pensil"],2,"Jarak jauh memakai kilometer."],
+["Ibu membeli 2 kg gula dan 500 g garam. Berat semuanya ... g.",["502","2.500","700","25.000"],1,"2 kg = 2.000 g, lalu 2.000 + 500 = 2.500."]],
+isi:[["5 m = ... cm",["500"],"5 × 100 = 500."],["2 km = ... m",["2000"],"2 × 1.000 = 2.000."],["6 kg = ... g",["6000"],"6 × 1.000 = 6.000."],["700 cm = ... m",["7"],"700 : 100 = 7."],["Berat sebuah apel lebih tepat memakai satuan ... (g atau kg)",["g","gram"],"Apel ringan, jadi memakai gram."]],
+ur:[["Jelaskan mengapa mengukur dengan jengkal bisa berbeda hasilnya dan mengapa kita perlu satuan baku.","Jengkal tiap orang berbeda panjangnya sehingga hasil berbeda. Satuan baku sudah disepakati sehingga hasilnya sama bagi semua."],
+["Tali panjangnya 3 m. Dipotong 120 cm. Berapa cm sisanya? Tulis langkahnya.","3 m = 300 cm. 300 − 120 = 180. Sisa 180 cm."],
+["Dino membeli 2 kg tepung dan 750 g gula. Berapa gram semuanya?","2 kg = 2.000 g. 2.000 + 750 = 2.750 g."],
+["Jarak rumah Ani ke sekolah 1.500 m. Berapa meter jarak Ani berjalan pergi dan pulang? Ubah ke km.","1.500 + 1.500 = 3.000 m = 3 km."],
+["Sebutkan 3 benda beserta satuan dan alat ukur yang tepat untuk mengukurnya.","Contoh: panjang pensil (cm, penggaris); berat beras (kg, timbangan); jarak rumah ke kota (km, papan jarak)."]]},
+"mat-4":{
+tp:["Mengidentifikasi garis serta sudut pada bangun datar.","Membedakan garis sejajar dan tegak lurus pada bangun datar."],
+slides:[
+["Unsur-Unsur Bangun Datar",`<div class='cols'><div>Lihat jendela, papan tulis, dan bingkai foto di kelasmu. Semuanya punya <b>garis</b> dan <b>sudut</b>. Di bab ini kamu mengenal unsur-unsur bangun datar dan membedakan garis <b>sejajar</b> dan <b>tegak lurus</b>.</div><div style='font-size:80px;text-align:center'>🟦🔺⚪</div></div>`],
+["Tujuan Pembelajaran",`<ol><li>Mengidentifikasi garis dan sudut pada bangun datar</li><li>Membedakan garis sejajar dan tegak lurus pada bangun datar</li></ol>Kamu akan mengamati benda di sekitar dan menemukan garis serta sudutnya.`],
+["Pertanyaan Pemantik",`Perhatikan bingkai foto di dinding. Sisi atas dan sisi bawahnya tidak pernah bertemu. Sisi atas dan sisi sampingnya bertemu di pojok.<br><br>Mengapa pojok bingkai terlihat "rapi"? Garis mana yang tidak pernah bertemu?<br><i>Diskusikan dengan teman sebangku.</i>`],
+["Peta Konsep",`<div class='pv' style='margin:18px 0'><div style='background:#cfe3fa'>Bangun datar</div><div style='background:#fbe39a'>Garis: lurus dan lengkung</div><div style='background:#bfe3c9'>Sudut dan titik sudut</div><div style='background:#f7c6c0'>Sejajar dan tegak lurus</div></div>Bangun datar tersusun dari garis. Pertemuan garis membentuk sudut.`],
+["Garis Lurus dan Garis Lengkung",`<svg viewBox='0 0 400 100' width='100%' role='img' aria-label='Garis lurus berwarna biru dan garis lengkung berwarna merah'><line x1='20' y1='80' x2='180' y2='20' stroke='#1d5fa8' stroke-width='6' stroke-linecap='round'/><path d='M220 80 Q300 -10 380 80' fill='none' stroke='#b83a2e' stroke-width='6' stroke-linecap='round'/><text x='100' y='98' text-anchor='middle' font-size='15' fill='currentColor'>garis lurus</text><text x='300' y='98' text-anchor='middle' font-size='15' fill='currentColor'>garis lengkung</text></svg><b>Garis lurus</b> tidak melengkung, contohnya sisi papan tulis. <b>Garis lengkung</b> melengkung, contohnya tepi piring.`],
+["Sisi dan Titik Sudut",`<svg viewBox='0 0 480 100' width='100%' role='img' aria-label='Persegi, persegi panjang, segitiga, dan lingkaran'><rect x='15' y='15' width='70' height='70' fill='#fbe39a' stroke='#17302a' stroke-width='3'/><rect x='110' y='25' width='110' height='50' fill='#bfe3c9' stroke='#17302a' stroke-width='3'/><polygon points='290,85 345,15 400,85' fill='#f7c6c0' stroke='#17302a' stroke-width='3'/><circle cx='445' cy='50' r='33' fill='#cfe3fa' stroke='#17302a' stroke-width='3'/></svg><table><tr><th>Bangun</th><th>Sisi</th><th>Titik sudut</th></tr><tr><td>Persegi</td><td>4</td><td>4</td></tr><tr><td>Persegi panjang</td><td>4</td><td>4</td></tr><tr><td>Segitiga</td><td>3</td><td>3</td></tr><tr><td>Lingkaran</td><td>0 (garis lengkung)</td><td>0</td></tr></table>`],
+["Apa Itu Sudut?",`<div class='cols'><div><b>Sudut</b> terbentuk ketika dua garis bertemu di satu titik. Titik pertemuan itu disebut <b>titik sudut</b>.<br>Pojok buku, pojok meja, dan ujung atap rumah adalah contoh sudut.</div><svg viewBox='0 0 160 130' width='100%' role='img' aria-label='Dua garis bertemu di titik sudut'><line x1='30' y1='110' x2='140' y2='110' stroke='#1d5fa8' stroke-width='6' stroke-linecap='round'/><line x1='30' y1='110' x2='110' y2='20' stroke='#1d5fa8' stroke-width='6' stroke-linecap='round'/><circle cx='30' cy='110' r='8' fill='#f2b134'/><text x='45' y='125' font-size='13' fill='currentColor'>titik sudut</text></svg></div>`],
+["Sudut Siku-siku",`<b>Sudut siku-siku</b> adalah sudut seperti pojok buku atau pojok kertas. Besarnya "pas" seperti huruf L.<svg viewBox='0 0 160 110' width='160' role='img' aria-label='Sudut siku-siku dengan tanda kotak'><line x1='20' y1='90' x2='140' y2='90' stroke='#1d5fa8' stroke-width='6'/><line x1='20' y1='90' x2='20' y2='10' stroke='#1d5fa8' stroke-width='6'/><rect x='20' y='66' width='24' height='24' fill='none' stroke='#b83a2e' stroke-width='3'/></svg><br><b>Cara memeriksa:</b> tempelkan pojok kertas pada sudut. Jika pas, sudutnya siku-siku. Persegi dan persegi panjang punya <b>4 sudut siku-siku</b>. Sudut yang lebih sempit dari siku-siku disebut <b>lancip</b>, dan yang lebih lebar disebut <b>tumpul</b>.`],
+["Garis Sejajar",`<svg viewBox='0 0 400 90' width='100%' role='img' aria-label='Dua garis sejajar seperti rel kereta'><line x1='20' y1='25' x2='380' y2='25' stroke='#1d5fa8' stroke-width='6'/><line x1='20' y1='65' x2='380' y2='65' stroke='#1d5fa8' stroke-width='6'/><g stroke='#b9955a' stroke-width='5'>${[0,1,2,3,4,5,6,7].map(i=>`<line x1='${50+i*45}' y1='18' x2='${50+i*45}' y2='72'/>`).join('')}</g></svg><b>Garis sejajar</b> adalah dua garis yang selalu berjarak sama dan <b>tidak pernah bertemu</b>, walaupun diperpanjang. Contoh: rel kereta api, sisi atas dan bawah papan tulis.`],
+["Garis Tegak Lurus",`<div class='cols'><div><b>Garis tegak lurus</b> adalah dua garis yang bertemu dan membentuk <b>sudut siku-siku</b>.<br>Contoh: tiang bendera dengan tanah, sisi atas dan sisi samping jendela.</div><svg viewBox='0 0 160 140' width='100%' role='img' aria-label='Tiang bendera tegak lurus dengan tanah'><line x1='10' y1='120' x2='150' y2='120' stroke='#17302a' stroke-width='6'/><line x1='60' y1='120' x2='60' y2='15' stroke='#1d5fa8' stroke-width='6'/><rect x='60' y='96' width='24' height='24' fill='none' stroke='#b83a2e' stroke-width='3'/><polygon points='60,15 110,30 60,45' fill='#b83a2e'/></svg></div>`],
+["Sejajar atau Tegak Lurus?",`<table><tr><th></th><th>Sejajar</th><th>Tegak lurus</th></tr><tr><td>Bertemu?</td><td>Tidak pernah</td><td>Bertemu di satu titik</td></tr><tr><td>Sudut</td><td>Tidak ada</td><td>Siku-siku</td></tr><tr><td>Contoh</td><td>rel kereta</td><td>pojok buku</td></tr></table>Pada <b>persegi panjang</b>: sisi yang berhadapan <b>sejajar</b>, sisi yang bersebelahan <b>tegak lurus</b>.`],
+["Contoh dalam Kehidupan Sehari-hari",`<ul><li><b>Sawah:</b> pematang sawah yang lurus saling sejajar.</li><li><b>Rumah:</b> daun pintu berbentuk persegi panjang punya 4 sudut siku-siku.</li><li><b>Sekolah:</b> tiang bendera tegak lurus dengan lapangan.</li><li><b>Dapur:</b> piring dan roda memiliki garis lengkung tanpa titik sudut.</li></ul>`],
+["Contoh Soal dan Pembahasan",`Sebuah papan tulis berbentuk persegi panjang. Sebutkan sisi yang sejajar dan yang tegak lurus.<ol><li>Sisi atas dan sisi bawah berhadapan, jadi <b>sejajar</b>. Begitu juga dua sisi samping.</li><li>Sisi atas dan sisi samping bertemu di pojok membentuk siku-siku, jadi <b>tegak lurus</b>.</li><li>Banyak titik sudut: <b>4</b>.</li></ol>`],
+["Aktivitas Belajar: Lipat Kertas",`Siapkan selembar kertas HVS.<ol><li>Lipat kertas menjadi dua, lalu buka. Garis lipatan sejajar dengan sisi kertas.</li><li>Lipat lagi ke arah lainnya. Dua lipatan bertemu membentuk sudut siku-siku.</li><li>Tempelkan pojok kertas lain untuk memeriksa sudutnya.</li></ol><details><summary>Pertanyaan diskusi</summary>Garis lipatan mana yang sejajar? Mana yang tegak lurus?</details>`],
+["Latihan Pemahaman",`Kerjakan dulu, lalu buka jawabannya.<ol><li>Berapa titik sudut segitiga?<details><summary>Jawaban</summary><b>3</b></details></li><li>Apakah lingkaran punya titik sudut?<details><summary>Jawaban</summary><b>Tidak</b>, karena tepinya garis lengkung.</details></li><li>Sisi berhadapan pada persegi disebut?<details><summary>Jawaban</summary><b>Sejajar</b></details></li></ol>`],
+["Rangkuman dan Refleksi",`<ol><li>Garis ada dua jenis: lurus dan lengkung.</li><li>Sudut terbentuk dari dua garis yang bertemu.</li><li>Persegi dan persegi panjang punya 4 sisi dan 4 sudut siku-siku.</li><li>Segitiga punya 3 sisi dan 3 titik sudut.</li><li>Garis sejajar tidak pernah bertemu.</li><li>Garis tegak lurus membentuk sudut siku-siku.</li></ol><b>Refleksi:</b> Benda apa di rumahmu yang punya garis sejajar dan tegak lurus?`],
+["Kuis Singkat",`<ol><li>Bangun yang tidak punya titik sudut?<details><summary>Cek</summary><b>Lingkaran</b></details></li><li>Garis yang tidak pernah bertemu?<details><summary>Cek</summary><b>Sejajar</b></details></li><li>Jumlah sudut siku-siku pada persegi panjang?<details><summary>Cek</summary><b>4</b></details></li></ol>`]],
+lkpd:{judul:"Detektif Garis dan Sudut",tujuan:"Menemukan garis dan sudut pada bangun datar serta membedakan garis sejajar dan tegak lurus. Ringkasan: persegi dan persegi panjang punya 4 sisi dan 4 sudut siku-siku; sisi berhadapan sejajar, sisi bersebelahan tegak lurus.",alat:"Kertas HVS, pensil, penggaris.",langkah:["Amati benda berbentuk bangun datar di kelas: buku, papan tulis, jendela.","Isi tabel tentang bangun datar yang kamu amati.","Periksa sudut siku-siku dengan pojok kertas."],
+blok:[{t:"grid",head:["Bangun","Banyak sisi","Banyak titik sudut","Sudut siku-siku"],rows:["Persegi","Persegi panjang","Lingkaran"]},
+{t:"q",id:"q1",l:"Tulis dua benda di kelas yang punya garis sejajar."},{t:"q",id:"q2",l:"Tulis dua benda di kelas yang punya garis tegak lurus."},
+{t:"a",id:"q3",l:"Gambar sebuah persegi panjang. Tandai sisi yang sejajar dan sudut siku-sikunya, lalu jelaskan."},
+{t:"a",id:"q4",l:"Bagaimana cara memeriksa sudut siku-siku memakai kertas?"},
+{t:"a",id:"q5",l:"Kesimpulan: jelaskan beda garis sejajar dan garis tegak lurus."},
+{t:"a",id:"q6",l:"Refleksi: bagian mana yang sudah kupahami dan mana yang masih sulit?"}],
+rubrik:[["Ketepatan identifikasi garis dan sudut"],["Kelengkapan tabel dan gambar"],["Kejelasan penjelasan dan kesimpulan"]]},
+pg:[
+["Garis yang melengkung disebut garis ...",["lurus","lengkung","sejajar","tegak lurus"],1,"Garis yang tidak lurus disebut garis lengkung."],
+["Persegi memiliki ... sisi dan ... titik sudut.",["3 dan 3","4 dan 4","4 dan 3","5 dan 5"],1,"Persegi memiliki 4 sisi dan 4 titik sudut."],
+["Bangun datar yang tidak memiliki titik sudut adalah ...",["persegi","segitiga","lingkaran","persegi panjang"],2,"Tepi lingkaran berupa garis lengkung tanpa pojok."],
+["Dua garis yang selalu berjarak sama dan tidak pernah bertemu disebut ...",["sejajar","tegak lurus","melengkung","sudut"],0,"Itu ciri garis sejajar."],
+["Dua garis yang bertemu dan membentuk sudut siku-siku disebut ...",["sejajar","tegak lurus","lengkung","lingkaran"],1,"Itu ciri garis tegak lurus."],
+["Contoh garis sejajar adalah ...",["sisi atas dan sisi bawah papan tulis","sisi atas dan sisi samping papan tulis","roda sepeda","puncak atap"],0,"Sisi berhadapan papan tulis tidak pernah bertemu."],
+["Sisi yang bersebelahan pada persegi panjang membentuk ...",["garis sejajar","sudut siku-siku","garis lengkung","lingkaran"],1,"Sisi bersebelahan bertemu siku-siku."],
+["Segitiga memiliki ... titik sudut.",["2","3","4","5"],1,"Segitiga punya 3 sisi dan 3 titik sudut."],
+["Pasangan sisi persegi panjang yang sejajar adalah sisi ...",["bersebelahan","berhadapan","dekat pojok","tidak ada"],1,"Sisi berhadapan saling sejajar."],
+["Bangun dengan 4 sisi sama panjang dan 4 sudut siku-siku adalah ...",["segitiga","persegi","lingkaran","persegi panjang"],1,"Hanya persegi yang keempat sisinya sama panjang dan keempat sudutnya siku-siku."]],
+isi:[["Banyak titik sudut persegi panjang adalah ...",["4"],"Persegi panjang punya 4 titik sudut."],["Bangun datar yang bersisi 3 adalah ...",["segitiga"],"Tiga sisi: segitiga."],["Garis yang bertemu membentuk sudut siku-siku disebut garis ...",["tegaklurus"],"Garis tegak lurus."],["Sisi berhadapan pada persegi disebut ...",["sejajar"],"Sisi berhadapan sejajar."],["Banyak sudut siku-siku pada persegi adalah ...",["4"],"Persegi punya 4 sudut siku-siku."]],
+ur:[["Jelaskan beda garis lurus dan garis lengkung. Beri satu contoh benda untuk masing-masing.","Garis lurus tidak melengkung (sisi papan tulis). Garis lengkung melengkung (tepi piring)."],
+["Apa yang dimaksud garis sejajar? Sebutkan dua contoh benda.","Dua garis yang selalu berjarak sama dan tidak pernah bertemu. Contoh: rel kereta api, sisi atas dan bawah papan tulis."],
+["Pada persegi panjang, jelaskan pasangan sisi yang sejajar dan yang tegak lurus.","Sisi berhadapan sejajar. Sisi bersebelahan tegak lurus karena bertemu membentuk sudut siku-siku."],
+["Bagaimana cara memeriksa sudut siku-siku memakai kertas?","Tempelkan pojok kertas pada sudut. Jika pas dan tidak ada celah, sudut itu siku-siku."],
+["Bandingkan persegi dan segitiga dari banyak sisi, titik sudut, dan sudut siku-siku.","Persegi: 4 sisi, 4 titik sudut, 4 sudut siku-siku. Segitiga: 3 sisi, 3 titik sudut; sudut siku-sikunya tidak selalu ada."]]},
+"mat-5":{
+tp:["Mengurutkan dan membandingkan data serta menentukan data paling banyak dan sedikit.","Menyajikan dan menafsirkan data dalam bentuk tabel."],
+slides:[
+["Penyajian Data dalam Tabel",`<div class='cols'><div>Buah apa yang paling disukai teman-temanmu? Hari apa warung paling ramai? Untuk menjawabnya kita perlu <b>mengumpulkan data</b> lalu menyajikannya dalam <b>tabel</b> agar mudah dibaca.</div><div style='font-size:80px;text-align:center'>📊</div></div>`],
+["Tujuan Pembelajaran",`<ol><li>Mengurutkan dan membandingkan data, serta menentukan data paling banyak dan paling sedikit</li><li>Menyajikan dan menafsirkan data dalam bentuk tabel</li></ol>Kamu akan membuat tabel dari pengamatan dan menarik kesimpulan darinya.`],
+["Pertanyaan Pemantik",`Bu Guru ingin membeli buah untuk 30 siswa. Setiap siswa menyebut satu buah kesukaannya.<br><br>Bagaimana Bu Guru mencatatnya agar tidak lupa? Bagaimana agar mudah mengetahui buah yang paling banyak dipilih?<br><i>Diskusikan dengan teman sebangku.</i>`],
+["Peta Konsep",`<div class='pv' style='margin:18px 0'><div style='background:#cfe3fa'>Data</div><div style='background:#fbe39a'>Mengumpulkan (turus)</div><div style='background:#bfe3c9'>Menyajikan (tabel)</div><div style='background:#f7c6c0'>Membaca dan membandingkan</div></div>Data dikumpulkan, disajikan dalam tabel, lalu dibaca untuk mendapat kesimpulan.`],
+["Apa Itu Data?",`<b>Data</b> adalah keterangan yang dikumpulkan, bisa berupa angka atau kata.<table><tr><th>Pertanyaan</th><th>Data yang didapat</th></tr><tr><td>Buah kesukaan?</td><td>mangga, jeruk, pisang</td></tr><tr><td>Berapa siswa tiap kelas?</td><td>28, 30, 31</td></tr><tr><td>Hewan peliharaan?</td><td>kucing, ayam, ikan</td></tr></table>Data membantu kita mengambil keputusan.`],
+["Mengumpulkan Data dengan Turus",`<b>Turus</b> adalah garis kecil untuk mencatat data satu per satu.<br><svg viewBox='0 0 400 90' width='100%' role='img' aria-label='Satu kelompok turus lima: empat garis tegak dan satu garis miring'><g stroke='#1d5fa8' stroke-width='5' stroke-linecap='round'><line x1='30' y1='15' x2='30' y2='70'/><line x1='55' y1='15' x2='55' y2='70'/><line x1='80' y1='15' x2='80' y2='70'/><line x1='105' y1='15' x2='105' y2='70'/><line x1='15' y1='60' x2='120' y2='25' stroke='#b83a2e'/></g><text x='150' y='50' font-size='22' fill='currentColor'>= 5</text></svg>Empat garis tegak dan satu garis miring sama dengan <b>5</b>. Tiap bertemu satu data, tambah satu garis.`],
+["Menyajikan Data dalam Tabel",`Hasil catatan buah kesukaan 30 siswa:<table><tr><th>Buah</th><th>Banyak siswa</th></tr><tr><td>Jeruk</td><td>8</td></tr><tr><td>Mangga</td><td>12</td></tr><tr><td>Pisang</td><td>6</td></tr><tr><td>Apel</td><td>4</td></tr><tr><th>Jumlah</th><th>30</th></tr></table>Tabel punya <b>judul</b>, <b>kolom</b>, dan <b>baris</b>. Selalu cek apakah jumlahnya sesuai.`],
+["Membaca Tabel: Terbanyak dan Tersedikit",`<svg viewBox='0 0 400 190' width='100%' role='img' aria-label='Diagram batang: mangga 12, jeruk 8, pisang 6, apel 4'>${[['Mangga',12],['Jeruk',8],['Pisang',6],['Apel',4]].map((d,i)=>`<rect x='${40+i*90}' y='${165-d[1]*12}' width='60' height='${d[1]*12}' fill='#1d5fa8'/><text x='${70+i*90}' y='${157-d[1]*12}' text-anchor='middle' font-size='15' fill='currentColor'>${d[1]}</text><text x='${70+i*90}' y='184' text-anchor='middle' font-size='14' fill='currentColor'>${d[0]}</text>`).join('')}</svg><b>Terbanyak:</b> mangga (12). <b>Tersedikit:</b> apel (4). Batang tertinggi = data terbanyak.`],
+["Membandingkan Data",`<ul><li>Mangga <b>lebih banyak</b> dari pisang: 12 − 6 = <b>6</b> siswa.</li><li>Apel <b>lebih sedikit</b> dari jeruk: 8 − 4 = <b>4</b> siswa.</li><li>Selisih terbanyak dan tersedikit: 12 − 4 = <b>8</b>.</li><li>Jumlah semua: 8 + 12 + 6 + 4 = <b>30</b>.</li></ul>Selisih dicari dengan <b>mengurangkan</b> dua data.`],
+["Mengurutkan Data",`Urutkan dari terbanyak ke tersedikit:<table><tr><th>Urutan</th><th>Buah</th><th>Siswa</th></tr><tr><td>1</td><td>Mangga</td><td>12</td></tr><tr><td>2</td><td>Jeruk</td><td>8</td></tr><tr><td>3</td><td>Pisang</td><td>6</td></tr><tr><td>4</td><td>Apel</td><td>4</td></tr></table>Dari tersedikit ke terbanyak: 4, 6, 8, 12.`],
+["Menafsirkan Data",`<b>Menafsirkan</b> berarti menjelaskan arti data.<ul><li>Mangga paling disukai, jadi Bu Guru sebaiknya membeli mangga paling banyak.</li><li>Apel paling sedikit dipilih, jadi cukup membeli sedikit.</li><li>Jumlah 30 sesuai dengan banyak siswa, jadi catatan sudah lengkap.</li></ul>Tanyakan: <i>apa yang terbanyak? apa yang tersedikit? apa kesimpulannya?</i>`],
+["Contoh dalam Kehidupan Sehari-hari",`Pisang goreng Bu Tini yang terjual dalam seminggu:<table><tr><th>Hari</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th></tr><tr><td>Terjual</td><td>20</td><td>25</td><td>18</td><td>30</td><td>22</td></tr></table>Terbanyak: <b>Kamis (30)</b>. Tersedikit: <b>Rabu (18)</b>. Jumlah: 20 + 25 + 18 + 30 + 22 = <b>115</b>.`],
+["Contoh Soal dan Pembahasan",`Peserta ekstrakurikuler: Pramuka 15, Menari 9, Futsal 12, Menggambar 6.<ol><li>Jumlah peserta: 15 + 9 + 12 + 6 = <b>42</b></li><li>Paling banyak: <b>Pramuka</b></li><li>Selisih Pramuka dan Menggambar: 15 − 6 = <b>9</b></li></ol>`],
+["Aktivitas Belajar: Survei Kelas",`Kelompok 4 orang. Pilih satu pertanyaan: hewan kesukaan, warna kesukaan, atau cara berangkat sekolah.<ol><li>Tanya semua teman satu kelompok dan catat dengan turus.</li><li>Pindahkan hasilnya ke tabel di LKPD.</li><li>Tentukan data terbanyak, tersedikit, dan selisihnya.</li></ol><details><summary>Pertanyaan diskusi</summary>Mengapa data lebih mudah dibaca dalam tabel daripada daftar nama?</details>`],
+["Latihan Pemahaman",`Kerjakan dulu, lalu buka jawabannya. Data stiker: Raka 14, Sinta 9, Dina 6.<ol><li>Siapa yang paling banyak?<details><summary>Jawaban</summary><b>Raka (14)</b></details></li><li>Selisih Raka dan Dina?<details><summary>Jawaban</summary>14 − 6 = <b>8</b></details></li><li>Jumlah stiker mereka?<details><summary>Jawaban</summary>14 + 9 + 6 = <b>29</b></details></li></ol>`],
+["Rangkuman dan Refleksi",`<ol><li>Data adalah keterangan yang dikumpulkan.</li><li>Turus dipakai untuk mencatat data satu per satu.</li><li>Tabel memuat judul, baris, dan kolom.</li><li>Data terbanyak = angka terbesar, tersedikit = angka terkecil.</li><li>Selisih dicari dengan pengurangan.</li><li>Menafsirkan berarti menjelaskan arti data.</li></ol><b>Refleksi:</b> Data apa di sekolahmu yang ingin kamu catat dalam tabel?`],
+["Kuis Singkat",`Data: 7, 15, 11, 4.<ol><li>Data terbanyak?<details><summary>Cek</summary><b>15</b></details></li><li>Data tersedikit?<details><summary>Cek</summary><b>4</b></details></li><li>Jumlah semua?<details><summary>Cek</summary>7 + 15 + 11 + 4 = <b>37</b></details></li></ol>`]],
+lkpd:{judul:"Survei Kecil di Kelasku",tujuan:"Mengumpulkan, menyajikan dalam tabel, dan menafsirkan data. Ringkasan: catat dengan turus, pindahkan ke tabel, cari data terbanyak, tersedikit, dan selisih.",alat:"Kertas, pensil, penggaris.",langkah:["Pilih satu pertanyaan survei bersama kelompok.","Catat jawaban teman dengan turus, lalu hitung jumlahnya.","Isi tabel dan jawab pertanyaan."],
+blok:[{t:"q",id:"q0",l:"Pertanyaan survei kelompokku:"},{t:"grid",head:["Pilihan","Turus","Jumlah","Urutan"],rows:["Pilihan 1","Pilihan 2","Pilihan 3"]},
+{t:"q",id:"q1",l:"Data terbanyak adalah ... dengan jumlah ..."},{t:"q",id:"q2",l:"Data tersedikit adalah ... dengan jumlah ..."},
+{t:"a",id:"q3",l:"Hitung selisih data terbanyak dan tersedikit. Tulis langkahnya."},
+{t:"a",id:"q4",l:"Tulis dua kesimpulan dari tabelmu."},
+{t:"a",id:"q5",l:"Kesimpulan: mengapa tabel membantu kita membaca data?"},
+{t:"a",id:"q6",l:"Refleksi: bagian mana yang sudah kupahami dan mana yang masih sulit?"}],
+rubrik:[["Ketepatan tabel dan hitungan"],["Kelengkapan data dan langkah"],["Kejelasan kesimpulan"]]},
+pg:[
+["Banyak siswa yang membawa bekal: Senin 12, Selasa 18, Rabu 9, Kamis 15. Hari dengan bekal paling banyak adalah ...",["Senin","Selasa","Rabu","Kamis"],1,"Angka terbesar adalah 18, yaitu Selasa."],
+["Pada data bekal tadi (12, 18, 9, 15), hari dengan bekal paling sedikit adalah ...",["Senin","Selasa","Rabu","Kamis"],2,"Angka terkecil adalah 9, yaitu Rabu."],
+["Selisih data terbanyak dan tersedikit pada data bekal adalah ...",["6","9","12","27"],1,"18 − 9 = 9."],
+["Jumlah seluruh siswa yang membawa bekal (12, 18, 9, 15) adalah ...",["44","54","64","45"],1,"12 + 18 + 9 + 15 = 54."],
+["Urutan dari terbanyak ke tersedikit pada data bekal adalah ...",["Selasa, Kamis, Senin, Rabu","Rabu, Senin, Kamis, Selasa","Senin, Selasa, Rabu, Kamis","Kamis, Selasa, Rabu, Senin"],0,"18, 15, 12, 9 sama dengan Selasa, Kamis, Senin, Rabu."],
+["Keterangan yang dikumpulkan, misalnya banyak siswa tiap kelas, disebut ...",["data","gambar","tanda","garis"],0,"Keterangan yang dikumpulkan disebut data."],
+["Satu kelompok turus lima ditulis empat garis tegak dan satu garis miring. Dua kelompok lima dan tiga garis tegak menunjukkan angka ...",["8","10","13","15"],2,"2 × 5 = 10, lalu 10 + 3 = 13."],
+["Tabel: jeruk 8, mangga 12, pisang 6. Mangga lebih banyak dari pisang sebanyak ...",["4","6","8","18"],1,"12 − 6 = 6."],
+["Menyajikan data dalam tabel berguna agar data ...",["mudah dibaca dan dibandingkan","menjadi lebih sedikit","tidak berubah","tidak bisa dihitung"],0,"Tabel membuat data tersusun rapi."],
+["Stiker: Raka 14, Sinta 9, Budi 14, Dina 6. Pernyataan yang benar adalah ...",["Sinta paling banyak","Raka dan Budi sama banyak","Dina paling banyak","Jumlah semuanya 40"],1,"Raka dan Budi sama-sama 14. Jumlah semua 43, bukan 40."]],
+isi:[["Data terbesar dari 5, 12, 8, 15 adalah ...",["15"],"Angka terbesar adalah 15."],["Data tersedikit dari 14, 9, 21, 6 adalah ...",["6"],"Angka terkecil adalah 6."],["Jumlah data 12, 8, 6, 4 adalah ...",["30"],"12 + 8 + 6 + 4 = 30."],["Selisih data 25 dan 18 adalah ...",["7"],"25 − 18 = 7."],["Data kedua terbanyak dari 9, 4, 7, 12 adalah ...",["9"],"Urutan terbanyak: 12, 9, 7, 4. Kedua terbanyak adalah 9."]],
+ur:[["Peserta ekskul: Pramuka 15, Menari 9, Futsal 12, Menggambar 6. Tentukan ekskul terbanyak, selisih Pramuka dan Menggambar, serta jumlah semua peserta.","Terbanyak Pramuka. Selisih 15 − 6 = 9. Jumlah 15 + 9 + 12 + 6 = 42."],
+["Jelaskan tiga langkah mengumpulkan data hewan peliharaan teman-temanmu dengan turus.","Tanya tiap teman; beri satu garis turus pada hewan yang disebut; hitung jumlah turus tiap hewan dan pindahkan ke tabel."],
+["Toko menjual jeruk: Senin 20, Selasa 25, Rabu 18. Susun tabelnya dan sebutkan hari terbanyak.","Tabel dua kolom: hari dan jumlah (20, 25, 18). Terbanyak hari Selasa (25)."],
+["Urutkan data 18, 25, 20, 30, 22 dari terbesar. Sebutkan terbanyak dan tersedikit.","30, 25, 22, 20, 18. Terbanyak 30, tersedikit 18."],
+["Tabel buah: mangga 12, jeruk 8, pisang 6, apel 4. Tulis dua kesimpulan.","Contoh: mangga paling disukai dan apel paling sedikit; mangga tiga kali apel; jumlah siswa 30."]]},
+"bin-1":{
+tp:["Menjelaskan ide pokok dan ide pendukung dari teks cerita dan eksposisi tentang pertemanan.","Menceritakan kembali isi cerita serta mempraktikkan dialog bermain peran dengan kosakata baru.","Merefleksikan pentingnya pertemanan, hidup bersih, dan penggunaan huruf kapital dalam tulisan."],
+slides:[
+["Kawan Seiring",`<div class='cols'><div>Siapa temanmu yang paling sering membantumu? Di bab ini kita membaca cerita dan teks tentang <b>pertemanan</b>, mencari <b>ide pokok</b>, menceritakan kembali, bermain peran, dan menulis dengan <b>huruf kapital</b> yang benar.</div><div style='font-size:80px;text-align:center'>🧒🤝🧒</div></div>`],
+["Tujuan Pembelajaran",`<ol><li>Menjelaskan ide pokok dan ide pendukung dari teks cerita dan eksposisi tentang pertemanan</li><li>Menceritakan kembali isi cerita dan mempraktikkan dialog bermain peran dengan kosakata baru</li><li>Merefleksikan pentingnya pertemanan, hidup bersih, dan penggunaan huruf kapital</li></ol>`],
+["Pertanyaan Pemantik",`Apa yang kamu lakukan ketika temanmu kesulitan? Apa yang terjadi jika kelas kotor dan tidak ada yang mau membersihkan?<br><br>Bagaimana cara menceritakan kegiatanmu kepada orang lain agar mudah dipahami?<br><i>Diskusikan dengan teman sebangku.</i>`],
+["Peta Konsep",`<div class='pv' style='margin:18px 0'><div style='background:#cfe3fa'>Ide pokok dan ide pendukung</div><div style='background:#fbe39a'>Menceritakan kembali</div><div style='background:#bfe3c9'>Dialog bermain peran</div><div style='background:#f7c6c0'>Huruf kapital</div></div>Semua dihubungkan oleh tema <b>pertemanan dan hidup bersih</b>.`],
+["Membaca Cerita: Sinta dan Bima",`<div class='cols'><div style='font-size:21px'>Pagi itu Sinta datang lebih awal. Ia melihat kelas berantakan karena kemarin ada kegiatan kelompok. Sinta mulai merapikan bangku. Tidak lama kemudian Bima datang dan membantu menyapu lantai. Mereka bekerja sama sampai kelas bersih. Saat teman-teman datang, mereka kagum dan ikut merapikan rak buku.</div><div style='font-size:80px;text-align:center'>🧹📚</div></div>`],
+["Ide Pokok dan Ide Pendukung",`<b>Ide pokok</b> adalah gagasan utama paragraf. <b>Ide pendukung</b> menjelaskan ide pokok.<table><tr><th>Teks</th><th>Ide pokok</th><th>Ide pendukung</th></tr><tr><td>Rani dan Sita selalu saling membantu. Mereka belajar bersama dan berbagi alat tulis.</td><td>Rani dan Sita saling membantu</td><td>belajar bersama; berbagi alat tulis</td></tr></table>Cara menemukan: baca seluruh paragraf, lalu tanya <i>paragraf ini terutama membahas apa?</i>`],
+["Ide Pokok pada Teks Eksposisi",`<div style='font-size:21px;background:var(--pri2);padding:12px 16px;border-radius:10px'>Teman yang baik sangat penting bagi kita. Teman mau membantu saat kita kesulitan. Teman menemani kita belajar dan bermain. Dengan berteman, kita belajar berbagi dan saling menghargai.</div><br>Teks <b>eksposisi</b> memberi informasi. Ide pokoknya: <b>teman yang baik sangat penting</b>. Kalimat lain menjelaskan alasannya.`],
+["Menceritakan Kembali",`Menceritakan kembali berarti menyampaikan isi cerita dengan <b>kata-kata sendiri</b> tanpa mengubah inti.<table><tr><th>Yang diperhatikan</th><th>Cerita Sinta dan Bima</th></tr><tr><td>Tokoh</td><td>Sinta dan Bima</td></tr><tr><td>Tempat</td><td>kelas</td></tr><tr><td>Masalah</td><td>kelas berantakan</td></tr><tr><td>Urutan</td><td>Sinta merapikan, Bima membantu, teman ikut</td></tr><tr><td>Akhir</td><td>kelas bersih</td></tr></table>`],
+["Kosakata Baru",`<table><tr><th>Kata</th><th>Arti</th><th>Contoh kalimat</th></tr><tr><td>kompak</td><td>bekerja sama dengan baik</td><td>Kami kompak membersihkan kelas.</td></tr><tr><td>setia</td><td>tetap menemani</td><td>Dina teman yang setia.</td></tr><tr><td>berbagi</td><td>memberi sebagian miliknya</td><td>Rafi berbagi bekal.</td></tr><tr><td>meminta maaf</td><td>mengakui salah</td><td>Aku meminta maaf kepada Ari.</td></tr></table>`],
+["Dialog Bermain Peran",`<b>Dialog</b> adalah percakapan dua orang atau lebih.<div style='background:var(--pri2);padding:12px 16px;border-radius:10px;font-size:21px;margin:10px 0'><b>Dita:</b> Rafi, maaf tadi aku tidak sengaja menyenggolmu.<br><b>Rafi:</b> Tidak apa-apa, Dita. Terima kasih sudah meminta maaf.<br><b>Dita:</b> Ayo kita rapikan buku bersama.<br><b>Rafi:</b> Ayo, kita kompak!</div>Saat bermain peran: bicara jelas, dengarkan teman, dan beri ekspresi.`],
+["Teman yang Baik dan Hidup Bersih",`<div class='cols'><div><b>Sikap teman yang baik:</b> jujur, suka menolong, menghargai perbedaan, meminta maaf jika salah.<br><br><b>Hidup bersih di kelas:</b> membuang sampah pada tempatnya, mencuci tangan, merapikan buku, dan piket kelas.</div><div style='font-size:70px;text-align:center'>🧼🤝</div></div>`],
+["Huruf Kapital",`Huruf kapital dipakai pada:<table><tr><th>Tempat</th><th>Contoh</th></tr><tr><td>awal kalimat</td><td><b>K</b>ami bermain bersama.</td></tr><tr><td>nama orang</td><td><b>R</b>ani dan <b>S</b>ita</td></tr><tr><td>nama tempat</td><td><b>K</b>uningan</td></tr><tr><td>nama hari dan bulan</td><td><b>S</b>enin, <b>A</b>gustus</td></tr><tr><td>nama Tuhan</td><td><b>T</b>uhan</td></tr></table>Contoh: Pada hari <b>S</b>enin, <b>D</b>ita pergi ke <b>K</b>uningan.`],
+["Contoh Soal dan Pembahasan",`Bacaan: <i>Setiap Jumat, Bima dan teman-temannya membersihkan kelas. Ada yang menyapu, menghapus papan tulis, dan merapikan buku.</i><ol><li><b>Ide pokok:</b> Bima dan teman-temannya membersihkan kelas setiap Jumat.</li><li><b>Ide pendukung:</b> menyapu, menghapus papan tulis, merapikan buku.</li><li>Perhatikan kata <b>Jumat</b>, <b>Bima</b>: memakai huruf kapital.</li></ol>`],
+["Aktivitas Belajar: Bermain Peran",`Kelompok 3 orang.<ol><li>Baca cerita Sinta dan Bima.</li><li>Ceritakan kembali dengan kata-katamu sendiri.</li><li>Mainkan dialog Sinta, Bima, dan seorang teman yang datang.</li><li>Pakai minimal dua kata baru: kompak, berbagi, setia, atau meminta maaf.</li></ol><details><summary>Contoh kalimat</summary>"Ayo kita kompak membersihkan kelas!"</details>`],
+["Latihan Pemahaman",`Kerjakan dulu, lalu buka jawabannya.<ol><li>Perbaiki huruf kapital: <i>rani tinggal di kuningan.</i><details><summary>Jawaban</summary><b>Rani tinggal di Kuningan.</b></details></li><li>Ide pokok: <i>Dina rajin membantu ibu. Ia menyapu dan mencuci piring.</i><details><summary>Jawaban</summary><b>Dina rajin membantu ibu.</b></details></li></ol>`],
+["Rangkuman dan Refleksi",`<ol><li>Ide pokok adalah gagasan utama paragraf.</li><li>Ide pendukung menjelaskan ide pokok.</li><li>Menceritakan kembali memakai kata sendiri dengan urutan yang tepat.</li><li>Dialog adalah percakapan dua orang atau lebih.</li><li>Teman yang baik jujur, menolong, dan menghargai.</li><li>Huruf kapital dipakai pada awal kalimat, nama orang, tempat, hari, bulan, dan nama Tuhan.</li></ol><b>Refleksi:</b> Apa yang akan kamu lakukan untuk menjaga kebersihan kelas bersama temanmu?`],
+["Kuis Singkat",`<ol><li>Gagasan utama paragraf disebut ide ...<details><summary>Cek</summary><b>pokok</b></details></li><li>Percakapan dua orang disebut ...<details><summary>Cek</summary><b>dialog</b></details></li><li>Huruf awal nama bulan ditulis dengan huruf ...<details><summary>Cek</summary><b>kapital</b></details></li></ol>`]],
+lkpd:{judul:"Sahabat, Cerita, dan Huruf Kapital",tujuan:"Menemukan ide pokok, menceritakan kembali, bermain peran, dan memakai huruf kapital. Ringkasan: ide pokok = gagasan utama; ide pendukung = penjelasnya; huruf kapital dipakai pada awal kalimat dan nama orang, tempat, hari, bulan.",alat:"Buku tulis, pensil, kartu kata (kompak, setia, berbagi, meminta maaf).",langkah:["Baca: Pagi itu Sinta datang lebih awal. Ia melihat kelas berantakan. Sinta mulai merapikan bangku. Bima datang dan membantu menyapu. Mereka bekerja sama sampai kelas bersih.","Isi tabel, lalu jawab pertanyaan.","Mainkan dialognya bersama teman."],
+blok:[{t:"grid",head:["Cerita","Tokoh","Tempat","Akhir cerita"],rows:["Sinta dan Bima","Cerita temanku"]},
+{t:"a",id:"q1",l:"Tulis ide pokok cerita Sinta dan Bima."},
+{t:"a",id:"q2",l:"Tulis dua ide pendukungnya."},
+{t:"a",id:"q3",l:"Perbaiki huruf kapital: rani tinggal di kuningan pada hari senin."},
+{t:"a",id:"q4",l:"Tulis dialog 4 baris dua teman yang saling meminta maaf, pakai kata baru dari kartu."},
+{t:"a",id:"q5",l:"Kesimpulan: mengapa pertemanan dan kebersihan kelas penting?"},
+{t:"a",id:"q6",l:"Refleksi: bagian mana yang sudah kupahami dan mana yang masih sulit?"}],
+rubrik:[["Ketepatan ide pokok dan huruf kapital"],["Kelengkapan cerita dan dialog"],["Kejelasan bahasa dan kesimpulan"]]},
+pg:[
+["Ide pokok adalah ...",["gagasan utama paragraf","kalimat penutup","judul cerita","nama tokoh"],0,"Ide pokok adalah gagasan utama yang dibahas paragraf."],
+["Teks: Rani dan Sita selalu saling membantu. Mereka belajar bersama dan berbagi alat tulis. Ide pokoknya adalah ...",["Rani dan Sita saling membantu","Mereka berbagi alat tulis","Sita suka menggambar","Rani tinggal di Kuningan"],0,"Kalimat pertama memuat gagasan utama."],
+["Pada teks Rani dan Sita, yang merupakan ide pendukung adalah ...",["Rani dan Sita selalu saling membantu","Mereka belajar bersama","Sita suka menggambar","Rani tinggal di Kuningan"],1,"Belajar bersama menjelaskan bahwa mereka saling membantu."],
+["Teks: Teman yang baik sangat penting. Teman mau membantu saat kita kesulitan. Teman menemani kita belajar. Ide pokok teks adalah ...",["Teman yang baik sangat penting.","Teman mau membantu saat kita kesulitan.","Teman menemani kita belajar.","Kita belajar di sekolah."],0,"Kalimat pertama adalah gagasan utama; yang lain menjelaskannya."],
+["Menceritakan kembali berarti ...",["menyalin cerita kata demi kata","menyampaikan isi cerita dengan kata sendiri","mengubah akhir cerita","menghafal judul"],1,"Menceritakan kembali memakai kata-kata sendiri tanpa mengubah inti."],
+["Hal yang paling tidak perlu diperhatikan saat menceritakan kembali adalah ...",["tokoh","tempat","urutan kejadian","warna sampul buku"],3,"Warna sampul tidak termasuk isi cerita."],
+["Percakapan antara dua orang atau lebih disebut ...",["dialog","puisi","judul","paragraf"],0,"Dialog adalah percakapan dua orang atau lebih."],
+["Sikap teman yang baik adalah ...",["suka menolong","suka mengejek","suka berbohong","mau menang sendiri"],0,"Teman yang baik suka menolong."],
+["Contoh hidup bersih di kelas adalah ...",["membuang sampah pada tempatnya","menaruh sampah di laci","mencoret meja","membiarkan lantai kotor"],0,"Membuang sampah pada tempatnya menjaga kebersihan."],
+["Penulisan yang benar adalah ...",["Dita pergi ke Kuningan pada hari Senin.","dita pergi ke kuningan pada hari senin.","Dita pergi ke kuningan pada hari Senin.","Dita pergi ke Kuningan pada hari senin."],0,"Awal kalimat, nama orang, tempat, dan hari memakai huruf kapital."]],
+isi:[["Gagasan utama dalam paragraf disebut ide ...",["pokok"],"Ide pokok."],["Kalimat yang menjelaskan ide pokok disebut ide ...",["pendukung"],"Ide pendukung."],["Huruf pertama nama bulan, misalnya Agustus, ditulis dengan huruf ...",["kapital","besar"],"Nama bulan diawali huruf kapital."],["Percakapan dua orang atau lebih disebut ...",["dialog"],"Dialog."],["Teman yang bekerja sama dengan baik disebut teman yang ...",["kompak"],"Kompak berarti bekerja sama dengan baik."]],
+ur:[["Setiap Jumat, Bima dan teman-temannya membersihkan kelas. Ada yang menyapu, menghapus papan tulis, dan merapikan buku. Tulis ide pokok dan dua ide pendukungnya.","Ide pokok: Bima dan teman-temannya membersihkan kelas setiap Jumat. Pendukung: menyapu, menghapus papan tulis, merapikan buku."],
+["Ceritakan kembali cerita Sinta dan Bima dengan kata-katamu sendiri (3–4 kalimat).","Sinta datang pagi dan melihat kelas berantakan. Ia mulai merapikan. Bima datang dan membantu. Bersama teman, kelas menjadi bersih."],
+["Tulis dialog 4 baris dua teman yang saling meminta maaf.","Contoh: A: Maaf aku tidak sengaja. B: Tidak apa-apa. A: Terima kasih. B: Ayo bermain lagi."],
+["Jelaskan dua alasan pertemanan penting dan dua kebiasaan hidup bersih di kelas.","Teman menolong saat kesulitan dan menemani belajar. Hidup bersih: membuang sampah pada tempatnya dan piket kelas."],
+["Perbaiki huruf kapital: pada hari minggu, andi dan ibu pergi ke bandung.","Pada hari Minggu, Andi dan Ibu pergi ke Bandung."]]}
+};
+
+/* ===== PENYIMPANAN (localStorage, tersimpan di perangkat ini saja) ===== */
+const mem={};const st={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}},clear(){try{Object.keys(localStorage).filter(k=>k.startsWith("k3:")).forEach(k=>localStorage.removeItem(k))}catch(e){}Object.keys(mem).forEach(k=>delete mem[k])}};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={m:"home",s:null,b:null,sl:0,q:0,guru:false,confirm:false,showAns:null};
+const key=()=>SUBJ[S.s].id+"-"+SUBJ[S.s].ids[S.b],C=()=>CONTENT[key()],sj=()=>SUBJ[S.s];
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+function go(m,s=null,b=null){S.m=m;S.s=s;S.b=b;S.sl=0;S.q=0;S.showAns=null;render();window.scrollTo(0,0)}
+
+/* ===== RENDER ===== */
+function side(){const it=[["home","🏠 Beranda"],["materi","📚 Materi Pembelajaran"],["lkpd","✏️ LKPD"],["evaluasi","📝 Evaluasi"]];
+$("#side").innerHTML=`<h1>${esc(JUDUL)}</h1><small>${SEKOLAH}<br>TA ${TA}</small>`+it.map(([k,t])=>`<button class="${S.m===k?"on":""}" data-go="${k}">${t}</button>`).join("")+`<button data-guru>${S.guru?"🔓 MODE GURU / EDIT KONTEN: aktif":"✏️ MODE GURU / EDIT KONTEN"}</button><button data-k="set">⚙️ Pengaturan</button><button data-k="kunci">🔒 Kunci aplikasi</button><button data-reset>🗑️ Reset jawaban</button><div class="hint">Jawaban dan nilai tersimpan di browser perangkat ini saja, tidak dikirim ke server. PIN hanya perlindungan dasar. Kunci aplikasi sebelum laptop ditinggalkan.</div>`}
+function crumbs(){return S.s===null?"":`<p class="mut">${sj().i} ${sj().n}${S.b!==null?" › Bab "+(S.b+1)+" "+esc(sj().b[S.b]):""}</p>`}
+function home(){return `<h2>Selamat datang, Bapak/Ibu Guru</h2><p class="mut">${SEKOLAH} · Kelas III / Fase B · Tahun Ajaran ${TA} · ${SUBJ.length} mata pelajaran, ${TOTALBAB} bab</p>
+<div class="menu3"><button class="card" data-go="materi"><div class="ic">📚</div><b>Materi Pembelajaran</b><div class="tag">Slide presentasi per bab</div></button><button class="card" data-go="lkpd"><div class="ic">✏️</div><b>LKPD</b><div class="tag">Lembar kerja yang bisa diisi</div></button><button class="card" data-go="evaluasi"><div class="ic">📝</div><b>Evaluasi</b><div class="tag">20 soal per bab, dinilai otomatis</div></button></div>
+<h3>Mata pelajaran</h3><div class="grid">${SUBJ.map(s=>`<div class="card"><div class="ic">${s.i}</div><b>${s.n}</b><div class="tag">${s.b.length} bab · ${s.b.filter((_,i)=>CONTENT[s.id+"-"+s.ids[i]]).length} bab sudah berisi</div></div>`).join("")}</div>
+<p class="mut">Seni Musik, Seni Tari, dan Seni Teater belum memiliki TP per bab pada dokumen TP, sehingga belum dibuatkan bab.</p>`}
+function pickSubj(){return `<h2>${{materi:"Materi Pembelajaran",lkpd:"LKPD",evaluasi:"Evaluasi Pembelajaran"}[S.m]}</h2><p class="mut">Pilih mata pelajaran.</p><div class="grid">${SUBJ.map((s,i)=>`<button class="card" data-s="${i}"><div class="ic">${s.i}</div><b>${s.n}</b><div class="tag">${s.b.length} bab</div></button>`).join("")}</div>`}
+function pickBab(){return crumbs()+`<h2>Pilih bab</h2><div class="grid">${sj().b.map((n,i)=>{const ok=CONTENT[sj().id+"-"+(i+1)];return `<button class="card" data-b="${i}" ${ok?"":"disabled style='opacity:.55;cursor:not-allowed'"}><b>Bab ${i+1}</b><br>${esc(n)}<div class="tag">${ok?"Siap dipakai":"Konten belum diisi"}</div></button>`}).join("")}</div><button class="btn alt" data-go="${S.m}">← Daftar mapel</button>`}
+function slides(){const c=C(),n=c.slides.length,[t,h]=c.slides[S.sl];
+return `${crumbs()}<div class="bar noprint"><button class="btn alt" data-back>← Daftar bab</button><button class="btn" data-full>▶ Mulai presentasi</button><select id="jump" aria-label="Loncat ke slide" class="btn alt">${c.slides.map((x,i)=>`<option value="${i}" ${i===S.sl?"selected":""}>${i+1}. ${esc(x[0])}</option>`).join("")}</select></div>
+<div class="stage" id="stage"><section class="slide" aria-live="polite"><h2>${t}</h2>${S.sl===0?"":""}${h}</section>
+<div class="bar"><button class="btn" data-prev ${S.sl?"":"disabled"}>◀ Sebelumnya</button><div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${S.sl+1}"><i style="width:${(S.sl+1)/n*100}%"></i></div><b>${S.sl+1} / ${n}</b><button class="btn" data-next ${S.sl<n-1?"":"disabled"}>Berikutnya ▶</button></div></div><p class="mut noprint">Tip: tombol panah kiri/kanan di keyboard juga berfungsi.</p>`}
+function lkpd(){const c=C().lkpd,k="k3:lk:"+key(),v=st.get(k)||{};
+const inp=(id,ph="")=>`<input type="text" data-lk="${id}" value="${esc(v[id])}" aria-label="${ph||id}">`;
+return `${crumbs()}<div class="bar noprint"><button class="btn alt" data-back>← Daftar bab</button><button class="btn" data-save>💾 Simpan jawaban</button></div>
+<h2>LKPD: ${esc(c.judul)}</h2><div class="card"><label>Nama</label>${inp("nama","Nama siswa")}<label>Kelas</label>${inp("kelas","Kelas")}<label>Tanggal</label>${inp("tgl","Tanggal")}</div>
+<h3>Tujuan</h3><p>${c.tujuan}</p><h3>Alat dan bahan</h3><p>${c.alat}</p><h3>Petunjuk</h3><ol>${c.langkah.map(x=>`<li>${x}</li>`).join("")}</ol>
+<h3>Kegiatan</h3>${c.blok.map(b=>b.t==="grid"?`<table><tr>${b.head.map(h=>`<th>${h}</th>`).join("")}</tr>${b.rows.map((r,i)=>`<tr><td><b>${r}</b></td>${[1,2,3].map(j=>`<td>${inp("g"+i+j,"Isian")}</td>`).join("")}</tr>`).join("")}</table>`:b.t==="q"?`<label>${b.l}</label>${inp(b.id)}`:`<label>${b.l}</label><textarea data-lk="${b.id}" aria-label="Jawaban">${esc(v[b.id])}</textarea>`).join("")}
+${S.guru?`<div class="noprint"><h3>Rubrik penilaian (guru)</h3><table><tr><th>Kriteria</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>${c.rubrik.map(r=>`<tr><td>${r[0]}</td><td>Kurang</td><td>Cukup</td><td>Baik</td><td>Sangat baik</td></tr>`).join("")}</table>`:""}`}
+function qs(){const c=C();return [...c.pg.map(x=>({t:"pg",q:x[0],o:x[1],a:x[2],p:x[3]})),...c.isi.map(x=>({t:"is",q:x[0],a:x[1],p:x[2]})),...c.ur.map(x=>({t:"ur",q:x[0],a:x[1]}))]}
+const norm=s=>String(s||"").toLowerCase().replace(/[\s.]/g,"");
+function evalPage(){const k="k3:ev:"+key(),E=st.get(k)||{ans:{},sk:{}},Q=qs();
+if(!E.started&&!E.done)return `${crumbs()}<h2>Evaluasi: ${esc(sj().b[S.b])}</h2><div class="card"><p>20 soal: 10 pilihan ganda, 5 isian singkat, 5 uraian.</p><label for="nm">Nama siswa</label><input type="text" id="nm" value="${esc(E.nama)}"><br><br><button class="btn" data-start>Mulai evaluasi</button> <button class="btn alt" data-back>← Daftar bab</button></div>${S.guru?kunci(Q):""}`;
+if(E.done)return result(E,Q);
+const q=Q[S.q],n=Q.length;
+return `${crumbs()}<p class="mut">Siswa: ${esc(E.nama)}</p><div class="nums" role="group" aria-label="Navigasi soal">${Q.map((_,i)=>`<button data-q="${i}" class="${E.ans[i]!==undefined&&E.ans[i]!==""?"done":""} ${i===S.q?"cur":""}" aria-label="Soal ${i+1}">${i+1}</button>`).join("")}</div>
+<div class="card"><b>Soal ${S.q+1} dari ${n} · ${{pg:"Pilihan ganda",is:"Isian singkat",ur:"Uraian"}[q.t]}</b><p style="font-size:20px">${q.q}</p>
+${q.t==="pg"?q.o.map((o,i)=>`<button class="opt ${E.ans[S.q]===i?"sel":""}" data-opt="${i}">${"ABCD"[i]}. ${o}</button>`).join(""):q.t==="is"?`<input type="text" data-ans value="${esc(E.ans[S.q])}" aria-label="Jawaban isian">`:`<textarea data-ans aria-label="Jawaban uraian">${esc(E.ans[S.q])}</textarea>`}</div>
+<div class="bar"><button class="btn alt" data-qp ${S.q?"":"disabled"}>◀ Sebelumnya</button><button class="btn alt" data-qn ${S.q<n-1?"":"disabled"}>Berikutnya ▶</button><button class="btn bad" data-finish>Selesai dan nilai</button><span class="mut">Terjawab: ${Object.values(E.ans).filter(x=>x!==""&&x!==undefined).length}/${n}</span></div>`}
+function score(E,Q){let pg=0,is=0;Q.forEach((q,i)=>{if(q.t==="pg"&&E.ans[i]===q.a)pg++;if(q.t==="is"&&q.a.map(norm).includes(norm(E.ans[i])))is++});const u=Q.map((q,i)=>q.t==="ur"?E.sk[i]:null).filter(x=>x!==null);const us=u.reduce((a,x)=>a+(x??0),0),all=u.every(x=>x!==undefined&&x!==null);return{pg,is,us,all,tot:pg+2*is+us}}
+function result(E,Q){const s=score(E,Q);return `${crumbs()}<h2>Hasil Evaluasi</h2><div class="card"><b>${esc(E.nama)}</b><div class="score">${Math.round(s.tot/40*100)}</div><p>${s.all?"Nilai akhir":"Nilai sementara (uraian belum dinilai guru)"} = skor ${s.tot} dari 40 × 100. Pilihan ganda benar ${s.pg}, salah ${10-s.pg}. Isian benar ${s.is}, salah ${5-s.is}.</p><p class="mut">Pedoman: pilihan ganda 1 poin, isian 2 poin, uraian 4 poin (maksimal 40).</p></div>
+<h3>Pembahasan</h3>${Q.map((q,i)=>{const a=E.ans[i];if(q.t==="pg"){const ok=a===q.a;return `<div class="card"><b>${i+1}.</b> ${q.q}<br><span class="${ok?"ok":"no"}">${ok?"Benar":"Salah"}</span> · Jawabanmu: ${a===undefined?"(kosong)":q.o[a]} · Kunci: ${q.o[q.a]}<br>${q.p}</div>`}
+if(q.t==="is"){const ok=q.a.map(norm).includes(norm(a));return `<div class="card"><b>${i+1}.</b> ${q.q}<br><span class="${ok?"ok":"no"}">${ok?"Benar":"Salah"}</span> · Jawabanmu: ${esc(a)||"(kosong)"} · Kunci: ${q.a[0]}<br>${q.p}</div>`}
+return `<div class="card"><b>${i+1}.</b> ${q.q}<br>Jawabanmu: ${esc(a)||"(kosong)"}<br><span class="mut">Uraian dinilai guru dengan rubrik.</span>${S.guru?`<div class="kunci">Contoh jawaban: ${q.a}<br><small>${RUBRIK_U}</small><br>Skor 0–4: <input type="number" min="0" max="4" data-sk="${i}" value="${E.sk[i]??""}" style="width:70px"></div>`:""}</div>`}).join("")}
+<div class="bar noprint"><button class="btn alt" data-back>← Daftar bab</button><button class="btn bad" data-redo>Ulangi evaluasi</button></div>`}
+function kunci(Q){return `<h3>Kunci jawaban dan rubrik (guru)</h3>${Q.map((q,i)=>`<div class="kunci"><b>${i+1}.</b> ${q.t==="pg"?"Kunci "+"ABCD"[q.a]+": "+q.o[q.a]+". "+q.p:q.t==="is"?"Kunci: "+q.a[0]+". "+q.p:"Contoh jawaban: "+q.a}</div>`).join("")}<p><small>Uraian: ${RUBRIK_U}</small></p>`}
+function render(){side();let h="";
+if(S.m==="home")h=home();else if(S.s===null)h=pickSubj();else if(S.b===null)h=pickBab();else h=S.m==="materi"?slides():S.m==="lkpd"?lkpd():evalPage();
+$("#main").innerHTML=h+(S.confirm?`<div class="card" role="alertdialog" style="position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:9;box-shadow:0 8px 40px #0006"><b>Hapus semua jawaban LKPD dan hasil evaluasi di perangkat ini?</b><br><br><button class="btn bad" data-yes>Ya, hapus</button> <button class="btn alt" data-no>Batal</button></div>`:"")}
+
+/* ===== EVENT ===== */
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+if(d.go!==undefined)return go(d.go);
+if(d.s!==undefined){S.s=+d.s;S.b=null;return render()}
+if(d.b!==undefined){S.b=+d.b;S.sl=0;S.q=0;return render()}
+if(d.back!==undefined){S.b=null;return render()}
+if(d.guru!==undefined){S.guru=!S.guru;return render()}
+if(d.reset!==undefined){S.confirm=true;return render()}
+if(d.no!==undefined){S.confirm=false;return render()}
+if(d.yes!==undefined){st.clear();S.confirm=false;toast("Data dihapus");return render()}
+if(d.prev!==undefined){S.sl--;return render()}if(d.next!==undefined){S.sl++;return render()}
+if(d.full!==undefined){try{$("#stage").requestFullscreen()}catch(x){toast("Layar penuh tidak tersedia di sini")}return}
+if(d.save!==undefined)return toast("Jawaban tersimpan di perangkat ini");
+const k="k3:ev:"+(S.s!==null&&S.b!==null?key():""),E=()=>st.get(k)||{ans:{},sk:{}};
+if(d.start!==undefined){const nm=$("#nm").value.trim();if(!nm)return toast("Isi nama siswa dulu");const x=E();x.nama=nm;x.started=true;st.set(k,x);return render()}
+if(d.opt!==undefined){const x=E();x.ans[S.q]=+d.opt;st.set(k,x);return render()}
+if(d.q!==undefined){S.q=+d.q;return render()}if(d.qp!==undefined){S.q--;return render()}if(d.qn!==undefined){S.q++;return render()}
+if(d.finish!==undefined){const x=E(),n=Object.values(x.ans).filter(a=>a!==""&&a!==undefined).length;if(n<qs().length&&!confirm20(n))return;x.done=true;st.set(k,x);return render()}
+if(d.redo!==undefined){st.set(k,{ans:{},sk:{}});S.q=0;return render()}});
+function confirm20(n){return S.finishWarn===n?true:(S.finishWarn=n,toast("Baru "+n+"/"+qs().length+" terjawab. Tekan Selesai lagi untuk menilai."),false)}
+document.addEventListener("input",e=>{const t=e.target;
+if(t.dataset.lk){const k="k3:lk:"+key(),v=st.get(k)||{};v[t.dataset.lk]=t.value;st.set(k,v)}
+if(t.dataset.ans!==undefined){const k="k3:ev:"+key(),x=st.get(k)||{ans:{},sk:{}};x.ans[S.q]=t.value;st.set(k,x)}
+if(t.dataset.sk!==undefined){const k="k3:ev:"+key(),x=st.get(k);x.sk[t.dataset.sk]=Math.max(0,Math.min(4,+t.value||0));st.set(k,x)}});
+document.addEventListener("change",e=>{if(e.target.id==="jump"){S.sl=+e.target.value;render()}if(e.target.dataset.sk!==undefined)render()});
+document.addEventListener("keydown",e=>{if(S.m==="materi"&&S.b!==null&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){const n=C()?.slides.length||0;if(e.key==="ArrowRight"&&S.sl<n-1){S.sl++;render()}if(e.key==="ArrowLeft"&&S.sl>0){S.sl--;render()}}});
+render();
+</script><style>
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button,.tools select,.mini{background:var(--pri2);color:var(--pri);border:0;border-radius:6px;padding:7px 11px;font-weight:800;cursor:pointer}
+.ed{display:grid;grid-template-columns:220px 1fr;gap:16px}.ed>*{min-width:0}.ed .slide{animation:none;overflow:auto;min-height:340px}
+.thumb{display:flex;gap:4px;margin-bottom:6px}.thumb .pick{flex:1;text-align:left;overflow:hidden}.thumb .on{outline:2px solid var(--acc)}
+.slide img,.lkimg{max-width:100%;height:auto}.slide iframe,.slide video{width:100%;max-width:720px;aspect-ratio:16/9;border:0}
+.slide::after{content:"";display:block;clear:both}.penting{border-left:6px solid var(--acc);background:var(--pri2);padding:10px 16px;border-radius:8px;margin:10px 0}
+img.sel{outline:4px solid var(--acc)}.pre{white-space:pre-line}
+@media(max-width:860px){.ed{grid-template-columns:1fr}}
+</style>
+<script>
+/* ===== EDITOR GURU ===== */
+const DB={},ORIG={};let db=null,img=null,range=null;
+const copy=o=>JSON.parse(JSON.stringify(o)),uid=()=>"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const plain=s=>{const d=new DOMParser().parseFromString(String(s??""),"text/html");return d.body.textContent};
+function clean(h){const d=new DOMParser().parseFromString(h,"text/html");
+d.querySelectorAll("script,object,embed,meta,link,base,form").forEach(e=>e.remove());
+d.querySelectorAll("*").forEach(e=>[...e.attributes].forEach(a=>{if(/^on|^srcdoc$/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));
+d.querySelectorAll("iframe").forEach(f=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//.test(f.src))f.remove()});
+d.querySelectorAll("img.sel").forEach(e=>e.classList.remove("sel"));return d.body.innerHTML}
+function apply(k,o){if(!CONTENT[k])CONTENT[k]={tp:[],slides:[],pg:[],isi:[],ur:[]};else if(!(k in ORIG))ORIG[k]=copy(CONTENT[k]);
+if(o.slides)CONTENT[k].slides=copy(o.slides);if(o.lkpds)CONTENT[k].lkpds=copy(o.lkpds);if(o.ev)CONTENT[k].ev=copy(o.ev);DB[k]=o}
+function persist(k){return new Promise(ok=>{if(!db)return ok(false);const tx=db.transaction("bab","readwrite");
+DB[k]?tx.objectStore("bab").put(DB[k],k):tx.objectStore("bab").delete(k);tx.oncomplete=()=>ok(true);tx.onerror=tx.onabort=()=>ok(false)})}
+async function commit(part,val){const k=key();apply(k,{...DB[k],[part]:val});toast(await persist(k)?"Tersimpan di perangkat ini":"Gagal menyimpan permanen. Unduh cadangan sekarang.")}
+const lkList=()=>{const c=C();if(!c)return[];return c.lkpds||(c.lkpd?[{id:"asli",...c.lkpd}]:[])};
+function sure(b){if(b.dataset.sure)return true;const t=b.textContent;b.dataset.sure=1;b.textContent="Ketuk lagi untuk yakin";setTimeout(()=>{delete b.dataset.sure;b.textContent=t},3000);return false}
+const btn=(a,t,c="mini",i="")=>`<button type="button" class="${c}" data-ed="${a}" data-i="${i}">${t}</button>`;
+
+/* ----- tampilan ----- */
+const slidesAsli=slides;
+slides=function(){const c=C();const bar=S.guru?`<div class="bar noprint">${btn("mat","✏️ Edit materi","btn")}${ORIG[key()]&&DB[key()]?.slides?btn("asli","↺ Kembalikan materi asli","btn alt"):""}</div>`:"";
+if(!c||!c.slides.length)return crumbs()+`<h2>Materi belum diisi</h2><p>${S.guru?"Tekan Edit materi untuk menambahkan slide.":"Aktifkan Mode Guru untuk menambahkan materi."}</p>${bar}<button class="btn alt" data-back>← Daftar bab</button>`;
+S.sl=Math.max(0,Math.min(S.sl,c.slides.length-1));return bar+slidesAsli()};
+function lkBody(c,v){const inp=id=>`<input type="text" data-lk="${id}" value="${esc(v[id])}" aria-label="Jawaban">`;let n=0;
+return `<h3>Tujuan</h3><p class="pre">${c.tujuan||""}</p><h3>Alat dan bahan</h3><p class="pre">${c.alat||""}</p><h3>Langkah kegiatan</h3><ol>${(c.langkah||[]).map(x=>`<li>${x}</li>`).join("")}</ol><h3>Kegiatan</h3>`+
+c.blok.map(b=>{if(b.t==="img")return b.src?`<div style="text-align:${b.pos||"center"}"><img class="lkimg" src="${esc(b.src)}" alt="Gambar pendukung" style="width:${+b.w||60}%"></div>`:"";
+if(b.t==="grid")return `<div style="overflow-x:auto"><table><tr>${b.head.map(h=>`<th>${h}</th>`).join("")}</tr>${b.rows.map((r,i)=>`<tr><td><b>${r}</b></td>${b.head.slice(1).map((_,j)=>`<td>${inp((b.id||"g")+i+(j+1))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const l=`<label class="pre">${++n}. ${b.l}</label>`;
+if(b.t==="pg")return l+b.o.map((o,i)=>`<label style="font-weight:400"><input type="radio" name="${b.id}" data-lk="${b.id}" value="${i}" ${v[b.id]===String(i)?"checked":""}> ${"ABCDEFGHIJ"[i]||i+1}. ${o}</label>`).join("");
+return l+(b.t==="q"?inp(b.id):`<textarea data-lk="${b.id}" aria-label="Jawaban">${esc(v[b.id])}</textarea>`)}).join("")}
+const lkKey=l=>"k3:lk:"+key()+(l.id==="asli"?"":":"+l.id);
+lkpd=function(){const L=lkList();S.lk=Math.max(0,Math.min(S.lk||0,L.length-1));const c=L[S.lk],v=c?st.get(lkKey(c))||{}:{};
+return `${crumbs()}<div class="bar noprint"><button class="btn alt" data-back>← Daftar bab</button>${c?`<button class="btn" data-save>💾 Simpan jawaban</button><button class="btn alt" data-k="cetak">🖨️ Cetak / Simpan PDF</button>`:""}${S.guru?btn("baru","➕ Tambah LKPD","btn")+(c?btn("lk","✏️ Edit LKPD","btn alt")+btn("dup","Duplikat","btn alt")+btn("hapus","🗑️ Hapus","btn bad"):""):""}</div>
+${L.length>1?`<div class="tools noprint">${L.map((l,i)=>btn("pilih",(i===S.lk?"● ":"")+esc(plain(l.judul)),"mini",i)).join("")}</div>`:""}
+${c?`<h2>LKPD: ${c.judul}</h2><div class="card">${["Nama","Kelas","Tanggal"].map(x=>{const id={Nama:"nama",Kelas:"kelas",Tanggal:"tgl"}[x];return `<label>${x}</label><input type="text" data-lk="${id}" value="${esc(v[id])}" aria-label="${x}">`}).join("")}</div>${lkBody(c,v)}${S.guru&&c.rubrik?.length?`<h3>Rubrik penilaian (guru)</h3><table><tr><th>Kriteria</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>${c.rubrik.map(r=>`<tr><td>${r[0]}</td><td>Kurang</td><td>Cukup</td><td>Baik</td><td>Sangat baik</td></tr>`).join("")}</table></div>`:""}`:"<h2>Belum ada LKPD</h2>"}`};
+pickBab=function(){return crumbs()+`<h2>Pilih bab</h2><div class="grid">${sj().b.map((n,i)=>{const c=CONTENT[sj().id+"-"+sj().ids[i]];const ok=S.guru||(S.m==="evaluasi"?c?.ev?.soal.length||c?.pg.length:c);
+return `<button class="card" data-b="${i}" ${ok?"":"disabled style='opacity:.55;cursor:not-allowed'"}><b>Bab ${i+1}</b><br>${esc(n)}<div class="tag">${c?"Siap dipakai":"Konten belum diisi"}</div></button>`}).join("")}</div><button class="btn alt" data-go="${S.m}">← Daftar mapel</button>`};
+/* ----- editor ----- */
+const renderAsli=render;
+render=function(){if(!S.ed)return renderAsli();side();img=null;const E=S.ed;
+$("#main").innerHTML=crumbs()+`<div class="bar">${btn("simpan","💾 Simpan","btn")}${btn("lihat",E.pv?"Kembali mengedit":"👁️ Pratinjau","btn alt")}${btn("batal","Batal","btn alt")}</div>`+(E.type==="mat"?edMat(E):E.type==="ev"?edEv(E):edLk(E))};
+function edMat(E){const s=E.d[E.i];
+if(E.pv)return s?`<div class="stage" id="stage"><section class="slide"><h2>${esc(s[0])}</h2>${clean(s[1])}</section><div class="bar">${btn("ke","◀","btn",E.i-1)}<b>${E.i+1} / ${E.d.length}</b>${btn("ke","▶","btn",E.i+1)}<button class="btn alt" data-full>Layar penuh</button></div></div>`:"<p>Belum ada slide.</p>";
+return `<div class="ed"><div>${E.d.map((x,i)=>`<div class="thumb">${btn("ke",i+1+". "+esc(x[0]),"mini pick"+(i===E.i?" on":""),i)}${btn("naik","▲","mini",i)}${btn("turun","▼","mini",i)}</div>`).join("")}${btn("tambah","➕ Slide baru","btn")}</div>
+<div>${s?`<label>Judul slide</label><input type="text" id="edj" value="${esc(s[0])}">
+<div class="tools">${[["bold","<b>Tebal</b>"],["italic","<i>Miring</i>"],["insertUnorderedList","• Poin"],["insertOrderedList","1. Nomor"]].map(x=>btn("cmd",x[1],"mini",x[0])).join("")}${btn("penting","⭐ Poin penting")}${btn("tabel","▦ Tabel")}${btn("baris","+ Baris")}${btn("kolom","+ Kolom")}<label class="mini" style="margin:0">🖼️ Gambar <input type="file" accept="image/*" data-foto hidden></label>${btn("video","🎬 Video")}</div>
+<div class="tools" id="imgt" hidden>Gambar: <input type="range" id="imgw" min="10" max="100" aria-label="Ukuran gambar">${btn("pos","Kiri","mini","left")}${btn("pos","Tengah","mini","center")}${btn("pos","Kanan","mini","right")}${btn("buang","Hapus gambar")}</div>
+<div id="vid" class="tools" hidden><input type="text" id="vurl" placeholder="Tempel tautan YouTube atau .mp4" style="flex:1">${btn("vok","Sisipkan")}</div>
+<div class="slide" id="edb" contenteditable="true" aria-label="Isi slide">${clean(s[1])}</div><p>${btn("salin","Duplikat slide")} ${btn("hslide","🗑️ Hapus slide")} ${btn("hsemua","Hapus seluruh materi bab")}</p>`:"<p>Tambahkan slide pertama.</p>"}</div></div>`}
+const JENIS={pg:"Pilihan ganda",q:"Isian",a:"Uraian",grid:"Tabel isian",img:"Gambar",cocok:"Mencocokkan",vid:"Video dan instruksi",hal:"Batas halaman"};
+function edLk(E){const d=E.d;
+if(E.pv)return `<h2>${d.judul}</h2>`+lkBody(d,{}).replace(/data-lk="/g,'data-pv="');
+const f=(p,l,v,one)=>`<label>${l}</label>${one?`<input type="text" data-f="${p}" value="${esc(plain(v))}">`:`<textarea data-f="${p}">${esc(plain(v))}</textarea>`}`;
+return f("judul","Judul LKPD",d.judul,1)+f("tujuan","Tujuan pembelajaran",d.tujuan)+f("alat","Alat dan bahan",d.alat)+f("langkah","Langkah kegiatan (satu langkah per baris)",d.langkah.map(plain).join("\n"))+
+d.blok.map((b,i)=>`<div class="card" style="margin:12px 0"><b>${i+1}. ${JENIS[b.t]}</b> ${btn("bn","▲","mini",i)} ${btn("bt","▼","mini",i)} ${btn("bh","Hapus","mini",i)}`+
+(b.t==="hal"?"":b.t==="vid"?f(i+".l","Instruksi",b.l)+f(i+".url","Tautan video YouTube atau .mp4",b.url,1):b.t==="cocok"?f(i+".l","Perintah",b.l)+f(i+".kiri","Kolom kiri (satu per baris)",b.kiri.map(plain).join("\n"))+f(i+".kanan","Pasangan jawaban (satu per baris)",b.kanan.map(plain).join("\n")):b.t==="grid"?f(i+".head","Judul kolom (pisahkan dengan |)",b.head.map(plain).join(" | "),1)+f(i+".rows","Isi kolom pertama (satu baris tabel per baris)",b.rows.map(plain).join("\n")):
+b.t==="img"?`<label>Pilih foto <input type="file" accept="image/*" data-lkfoto="${i}"></label>${b.src?`<img class="lkimg" src="${esc(b.src)}" alt="" style="width:160px">`:""}${f(i+".w","Lebar (% halaman, 10–100)",b.w,1)}<label>Posisi</label><select data-f="${i}.pos">${[["left","Kiri"],["center","Tengah"],["right","Kanan"]].map(o=>`<option value="${o[0]}" ${b.pos===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>`:
+f(i+".l","Pertanyaan",b.l)+(b.t==="pg"?f(i+".o","Pilihan jawaban (satu per baris)",b.o.map(plain).join("\n")):""))+`</div>`).join("")+
+`<div class="tools">${Object.entries(JENIS).map(([k,t])=>btn("bb","➕ "+t,"mini",k)).join("")}</div>`}
+function sync(){const E=S.ed;if(E&&E.type==="mat"&&!E.pv&&$("#edb"))E.d[E.i]=[$("#edj").value.replace(/[<>]/g,""),clean($("#edb").innerHTML)]}
+function put(h){const b=$("#edb");b.focus();const s=getSelection();if(range&&b.contains(range.startContainer)){s.removeAllRanges();s.addRange(range)}else{s.selectAllChildren(b);s.collapseToEnd()}document.execCommand("insertHTML",false,h)}
+const foto=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const r=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*r;c.height=i.height*r;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8))};i.onerror=no;i.src=u});
+
+document.addEventListener("click",async e=>{
+if(e.target.tagName==="IMG"&&e.target.closest("#edb")){img?.classList.remove("sel");img=e.target;img.classList.add("sel");$("#imgt").hidden=false;$("#imgw").value=parseInt(img.style.width)||60;return}
+const t=e.target.closest("[data-ed]");if(!t)return;const a=t.dataset.ed,i=t.dataset.i,n=+i;let E=S.ed;
+if(a==="mat"){S.ed={type:"mat",d:copy(C()?.slides||[]),i:S.sl};return render()}
+if(a==="lk"||a==="baru"){const d=a==="lk"?copy(lkList()[S.lk]):{id:uid(),judul:"LKPD baru",tujuan:"",alat:"",langkah:[],blok:[],rubrik:[]};S.ed={type:"lk",d};return render()}
+if(a==="pilih"){S.lk=n;return render()}
+if(a==="dup"){const L=copy(lkList()),d=copy(L[S.lk]);d.id=uid();d.judul+=" (salinan)";L.push(d);S.lk=L.length-1;await commit("lkpds",L);return render()}
+if(a==="hapus"){if(!sure(t))return;const L=copy(lkList());L.splice(S.lk,1);await commit("lkpds",L);return render()}
+if(a==="asli"){if(!sure(t))return;const k=key();delete DB[k].slides;CONTENT[k].slides=copy(ORIG[k].slides);if(!DB[k].lkpds)delete DB[k];await persist(k);S.sl=0;return render()}
+if(!E)return;
+if(a==="cmd"){$("#edb").focus();return document.execCommand(i)}
+if(a==="penting")return put('<div class="penting"><b>Penting:</b> tulis di sini</div><p><br></p>');
+if(a==="tabel")return put("<table><tr><th>Judul 1</th><th>Judul 2</th></tr><tr><td>Isi</td><td>Isi</td></tr></table><p><br></p>");
+if(a==="baris"||a==="kolom"){const cell=range?.startContainer.parentElement?.closest("#edb td,#edb th")||(range?.startContainer.matches?.("td,th")&&range.startContainer);if(!cell)return toast("Klik dulu di dalam sel tabel");const tb=cell.closest("table");
+if(a==="baris"){const r=tb.insertRow(-1);for(let j=0;j<cell.parentElement.cells.length;j++)r.insertCell().textContent="Isi"}else[...tb.rows].forEach(r=>r.insertCell().textContent="Isi");return}
+if(a==="pos"){if(img)img.style.cssText=`width:${img.style.width||"60%"};`+(i==="center"?"display:block;margin:10px auto":`float:${i};margin:8px 16px`);return}
+if(a==="buang"){img?.remove();$("#imgt").hidden=true;return}
+if(a==="video"){$("#vid").hidden=false;return $("#vurl").focus()}
+if(a==="vok"){const u=$("#vurl").value.trim(),y=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+if(y)put(`<div contenteditable="false"><iframe src="https://www.youtube.com/embed/${y[1]}" title="Video" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><br><a href="https://youtu.be/${y[1]}" target="_blank" rel="noopener">▶ Buka video di YouTube</a></div><p><br></p>`);
+else if(/^https:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u))put(`<video controls src="${esc(u)}"></video><p><br></p>`);else return toast("Gunakan tautan YouTube atau .mp4");$("#vid").hidden=true;return}
+sync();
+if(a==="batal"){if(!sure(t))return;S.ed=null;meta("_draft",null);return render()}
+if(a==="simpan"){if(E.type==="mat"){S.sl=E.i;await commit("slides",E.d)}else if(E.type==="ev"){await commit("ev",E.d);st.set("k3:ev:"+key(),{ans:{},sk:{}})}else{const L=copy(lkList()),j=L.findIndex(x=>x.id===E.d.id);j<0?L.push(E.d):L[j]=E.d;S.lk=j<0?L.length-1:j;await commit("lkpds",L)}S.ed=null;meta("_draft",null);return render()}
+if(a==="lihat")E.pv=!E.pv;
+if(a==="ke")E.i=Math.max(0,Math.min(E.d.length-1,n));
+if(a==="naik"||a==="turun"){const j=n+(a==="naik"?-1:1);if(j<0||j>=E.d.length)return;[E.d[n],E.d[j]]=[E.d[j],E.d[n]];E.i=j}
+if(a==="tambah"){E.d.splice(E.i+1,0,["Judul slide","<p>Tulis penjelasan di sini.</p>"]);E.i=Math.min(E.i+1,E.d.length-1);E.pv=false}
+if(a==="salin"){E.d.splice(E.i+1,0,copy(E.d[E.i]));E.i++}
+if(a==="hslide"){if(!sure(t))return;E.d.splice(E.i,1);E.i=Math.max(0,E.i-1)}
+if(a==="hsemua"){if(!sure(t))return;E.d=[];E.i=0}
+if(a==="bn"||a==="bt"){const j=n+(a==="bn"?-1:1),B=E.d.blok||E.d.soal;if(j<0||j>=B.length)return;[B[n],B[j]]=[B[j],B[n]]}
+if(a==="bh"){if(!sure(t))return;(E.d.blok||E.d.soal).splice(n,1)}
+if(a==="bb"){const id=uid();E.d.blok.push({pg:{t:"pg",id,l:"",o:["","","",""]},q:{t:"q",id,l:""},a:{t:"a",id,l:""},grid:{t:"grid",id,head:["Nama","Jawaban"],rows:["1","2","3"]},img:{t:"img",id,src:"",w:60,pos:"center"},cocok:{t:"cocok",id,l:"Pasangkan.",kiri:[],kanan:[]},vid:{t:"vid",id,l:"",url:""},hal:{t:"hal",id}}[i])}
+const y=scrollY;render();scrollTo(0,y)});
+/* tombol menu saat mengedit: ketuk dua kali agar draf tidak hilang tak sengaja */
+window.addEventListener("click",e=>{const t=e.target.closest("button");if(!S.ed||!t||!("go" in t.dataset||"guru" in t.dataset||"reset" in t.dataset))return;if(!sure(t))return e.stopPropagation();S.ed=null},true);
+window.addEventListener("keydown",e=>{if(S.ed)e.stopPropagation()},true);
+window.addEventListener("beforeunload",e=>{if(S.ed)e.preventDefault()});
+document.addEventListener("mousedown",e=>{if(e.target.closest(".tools button"))e.preventDefault()});
+document.addEventListener("selectionchange",()=>{const s=getSelection();if(s.rangeCount&&$("#edb")?.contains(s.anchorNode))range=s.getRangeAt(0).cloneRange()});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="imgw"&&img)img.style.width=t.value+"%";
+if(t.type==="radio"&&t.dataset.lk){const k=lkKey(lkList()[S.lk]),v=st.get(k)||{};v[t.dataset.lk]=t.value;st.set(k,v)}
+if(t.dataset.f&&S.ed){const p=t.dataset.f.split("."),o=p[1]?S.ed.d.blok[p[0]]:S.ed.d,f=p[1]||p[0],lines=()=>t.value.split("\n").filter(x=>x.trim()).map(esc);
+o[f]=["langkah","rows","o","kiri","kanan"].includes(f)?lines():f==="head"?t.value.split("|").map(x=>esc(x.trim())):f==="w"?Math.min(100,+t.value||60):f==="pos"?t.value:esc(t.value)}});
+/* jawaban LKPD disimpan per LKPD */
+window.addEventListener("input",e=>{const t=e.target;if(!t.dataset.lk)return;e.stopPropagation();const k=lkKey(lkList()[S.lk]),v=st.get(k)||{};v[t.dataset.lk]=t.value;st.set(k,v)},true);
+document.addEventListener("change",async e=>{const t=e.target,file=t.files?.[0];if(!file)return;
+try{if("foto" in t.dataset){const src=await foto(file);put(`<img src="${src}" alt="Gambar materi" style="width:60%;display:block;margin:10px auto"><p><br></p>`);t.value=""}
+if(t.dataset.lkfoto!==undefined){S.ed.d.blok[t.dataset.lkfoto].src=await foto(file);render()}}
+catch(x){toast("File tidak bisa dibaca. Coba file lain.")}});
+</script>
+<style>#lock{position:fixed;inset:0;background:linear-gradient(150deg,#123d33,#1d5fa8);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}#lock .card{width:min(420px,100%);text-align:center;border-top:8px solid var(--acc)}
+#lock input{text-align:center;letter-spacing:8px;font-size:24px;margin:6px 0}#ask{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:16px;z-index:30}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.row b{flex:1;min-width:180px}@media print{#lock,#ask{display:none}}</style>
+<script>
+/* ===== PIN, PENGATURAN, MAPEL/BAB, EVALUASI ===== */
+let SIS=[],NIL={},locked=true,PIN=null,hadDraft=false;
+const store=()=>db.transaction("bab","readwrite").objectStore("bab");
+const meta=(k,v)=>new Promise(ok=>{if(!db)return ok(null);const s=v===undefined?db.transaction("bab").objectStore("bab").get(k):v===null?store().delete(k):store().put(v,k);s.onsuccess=()=>ok(v===undefined?s.result:true);s.onerror=()=>ok(null)});
+const nama=s=>String(s??"").replace(/[<>]/g,"").trim();
+const saveSubj=async()=>{TOTALBAB=SUBJ.reduce((a,s)=>a+s.b.length,0);toast(await meta("_subj",SUBJ)?"Tersimpan":"Gagal menyimpan")};
+function setSubj(l){if(!l)return;SUBJ.splice(0,SUBJ.length,...l.map(s=>({id:String(s.id).replace(/\W/g,""),n:nama(s.n),i:nama(s.i),b:s.b.map(nama),ids:s.ids.map(x=>String(x).replace(/\W/g,""))})));TOTALBAB=SUBJ.reduce((a,s)=>a+s.b.length,0)}
+function setSet(o){if(!o)return;SEKOLAH=nama(o.sekolah)||SEKOLAH;TA=nama(o.ta)||TA;JUDUL=nama(o.judul)||JUDUL;document.title=JUDUL}
+function ask(label,val,ya="Simpan"){return new Promise(ok=>{const d=document.createElement("div");d.id="ask";d.innerHTML=`<div class="card" role="dialog" style="width:min(420px,100%)"><label>${esc(label)}</label>${val===null?"":`<input type="text" value="${esc(val)}">`}<p><button class="btn">${ya}</button> <button class="btn alt">Batal</button></p></div>`;document.body.appendChild(d);d.querySelector("input")?.focus();
+d.onclick=e=>{e.stopPropagation();if(e.target.tagName!=="BUTTON")return;const r=e.target.classList.contains("alt")?null:val===null?true:nama(d.querySelector("input").value);d.remove();ok(r)}})}
+
+/* ----- PIN ----- */
+const hex=a=>[...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hash(pin,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(salt),iterations:150000},k,256))}
+const newPin=async p=>{const salt=hex(crypto.getRandomValues(new Uint8Array(16)));PIN={salt,h:await hash(p,salt),salah:0,sampai:0};return meta("_pin",PIN)};
+const pinBox=(id,t)=>`<label for="${id}">${t}</label><input type="password" id="${id}" inputmode="numeric" maxlength="6" autocomplete="off" class="pin" style="width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card)">`;
+function lock(){locked=true;if(document.fullscreenElement)document.exitFullscreen();$(".wrap").style.display="none";$("#lock")?.remove();const d=document.createElement("div");d.id="lock";
+d.innerHTML=`<div class="card"><div style="font-size:48px">📚</div><h2>${esc(JUDUL)}</h2><p><b>${esc(SEKOLAH)}</b><br>TAHUN AJARAN ${esc(TA)}</p>${PIN?pinBox("p1","Masukkan PIN"):"<p>Buat PIN 6 angka untuk guru.</p>"+pinBox("p1","PIN baru")+pinBox("p2","Ulangi PIN")}<p><button class="btn alt" data-k="lihatpin">Tampilkan PIN</button> <button class="btn" data-k="masuk">MASUK</button></p><p class="no" id="pesan" role="alert">${db?"":"Penyimpanan browser tidak tersedia: PIN dan hasil edit tidak akan tersimpan."}</p><small class="mut">PIN adalah perlindungan dasar di perangkat ini, bukan keamanan server.</small></div>`;document.body.appendChild(d);d.querySelector("input").focus()}
+let busy=false;
+async function masuk(){if(busy)return;const p=$("#p1").value,m=t=>$("#pesan").textContent=t;if(!/^\d{6}$/.test(p))return m("PIN harus 6 digit angka.");if(!window.crypto?.subtle)return m("Browser ini tidak mendukung pengamanan PIN. Gunakan Chrome atau Edge terbaru.");busy=true;
+try{if(!PIN){if($("#p2").value!==p)return m("Kedua PIN tidak sama.");await newPin(p)}else{const sisa=Math.ceil((PIN.sampai-Date.now())/1000);if(sisa>0)return m(`Terkunci. Coba lagi dalam ${sisa} detik.`);
+if(await hash(p,PIN.salt)!==PIN.h){PIN.salah++;if(PIN.salah%5===0)PIN.sampai=Date.now()+30000*2**(PIN.salah/5-1);await meta("_pin",PIN);return m(PIN.salah%5?`PIN salah. Sisa ${5-PIN.salah%5} percobaan.`:`Terlalu banyak salah. Tunggu ${30*2**(PIN.salah/5-1)} detik.`)}
+PIN.salah=0;await meta("_pin",PIN)}locked=false;$("#lock").remove();$(".wrap").style.display="";render()}finally{busy=false}}
+
+/* ----- tampilan ----- */
+const render2=render;
+render=function(){if(S.ed)return render2();if(S.m==="set"){side();$("#main").innerHTML=setting();return}render2();
+if(S.s!==null&&S.b!==null&&S.m!=="home")$("#main").insertAdjacentHTML("afterbegin",`<div class="bar noprint">${[["materi","📚 Materi"],["lkpd","✏️ LKPD"],["evaluasi","📝 Evaluasi"]].map(x=>`<button class="btn ${S.m===x[0]?"":"alt"}" data-k="tab" data-i="${x[0]}">${x[1]}</button>`).join("")}</div>`)};
+const k=(a,t,i="",c="mini")=>`<button class="${c}" data-k="${a}" data-i="${i}">${t}</button>`;
+const kelola=(judul,list,p)=>`<div class="card"><h3>${judul}</h3>${list.map((n,i)=>`<div class="row"><b>${esc(n)}</b>${p==="b"?k("bup","▲",i)+k("bdn","▼",i):""}${k(p+"edit","Ubah nama",i)}${k(p+"del","Hapus",i)}</div>`).join("")}${k(p+"add","➕ Tambah",0,"btn")}</div>`;
+const pickS=pickSubj;pickSubj=()=>pickS()+(S.guru?kelola("Kelola mata pelajaran",SUBJ.map(s=>s.n),"s"):"");
+const pickB=pickBab;pickBab=()=>pickB()+(S.guru?kelola("Kelola bab",sj().b,"b"):"");
+function setting(){const f=(id,t,v)=>`<label for="${id}">${t}</label><input type="text" id="${id}" value="${esc(v)}">`;return `<h2>Pengaturan</h2><div class="card">${f("ss","Nama sekolah",SEKOLAH)}${f("st","Tahun ajaran",TA)}${f("sj","Nama aplikasi",JUDUL)}<p>${k("ident","Simpan identitas",0,"btn")}</p></div>
+<div class="card"><h3>Ubah PIN</h3>${pinBox("o","PIN lama")}${pinBox("n1","PIN baru")}${pinBox("n2","Ulangi PIN baru")}<p>${k("ubah","Ubah PIN",0,"btn")} ${k("kunci","🔒 Kunci aplikasi",0,"btn alt")}</p></div>
+<div class="card"><h3>Penyimpanan data</h3><p id="ruang" class="mut"></p>${k("tetap","Minta penyimpanan permanen",0,"btn alt")} ${k("backup","⬇️ Backup seluruh data",0,"btn")}<label>Restore dari file backup <input type="file" accept=".json" data-restore></label><p>${k("hapus","Hapus seluruh data",0,"btn bad")}</p></div>`}
+
+/* ----- evaluasi ----- */
+const W={pg:1,is:2,ur:4},NM={pg:"Pilihan ganda",is:"Isian",ur:"Uraian"};
+qs=function(){const c=C();if(!c)return[];if(c.ev)return c.ev.soal;return[...c.pg.map(x=>({t:"pg",q:x[0],o:x[1],a:x[2],p:x[3],w:1})),...c.isi.map(x=>({t:"is",q:x[0],a:x[1],p:x[2],w:2})),...c.ur.map(x=>({t:"ur",q:x[0],a:x[1],w:4}))]};
+let gbr=q=>q.img?`<img class="lkimg" src="${esc(q.img)}" alt="Gambar soal" style="max-height:320px"><br>`:"";
+const evA=evalPage;
+evalPage=function(){const c=C(),Q=qs(),key_="k3:ev:"+key(),E=st.get(key_)||{ans:{},sk:{}},ed=S.guru?`<div class="bar noprint">${k("evedit",Q.length?"✏️ Edit evaluasi":"➕ Buat evaluasi",0,"btn")}</div>`:"";
+if(!Q.length)return crumbs()+ed+`<h2>Belum ada evaluasi</h2><button class="btn alt" data-back>← Daftar bab</button>`;
+const m=c.ev?.menit;if(E.started&&!E.done&&m&&!E.end){E.end=Date.now()+m*60000;st.set(key_,E)}
+if(E.done)return ed+result(E,Q);S.q=Math.min(S.q,Q.length-1);
+if(!E.started)return ed+evA().replace(/<p>20 soal[^<]*<\/p>/,`<p>${Q.length} soal. Batas nilai ${c.ev?.kkm??70}${m?`, waktu ${m} menit`:""}.</p>`);
+let h=evA();if(Q[S.q].img)h=h.replace('<p style="font-size:20px">',gbr(Q[S.q])+'<p style="font-size:20px">');return(E.end?`<p class="score" id="waktu"></p>`:"")+h};
+score=(E,Q)=>{let tot=0,max=0,all=true;const s=Q.map((q,i)=>{max+=q.w;const a=E.ans[i];let v;if(q.t==="pg")v=a===q.a?q.w:0;else if(E.sk[i]!==undefined)v=Math.min(q.w,E.sk[i]);else if(q.t==="is"&&q.a.length)v=q.a.map(norm).includes(norm(a))?q.w:0;else{all=false;v=0}tot+=v;return v});return{s,tot,max,all,n:max?Math.round(tot/max*100):0}};
+result=function(E,Q){const r=score(E,Q),kkm=C().ev?.kkm??70;return `${crumbs()}<h2>Hasil Evaluasi</h2><div class="card"><b>${esc(E.nama)}</b><div class="score">${r.n}</div><p>${r.all?(r.n>=kkm?"Tuntas":"Belum tuntas"):"Nilai sementara, masih ada jawaban yang belum dinilai guru"}. Skor ${r.tot} dari ${r.max}, batas nilai ${kkm}.</p></div><h3>Pembahasan</h3>${Q.map((q,i)=>{const a=E.ans[i];return `<div class="card"><b>${i+1}.</b> ${gbr(q)}<span class="pre">${q.q}</span><br>Jawabanmu: ${q.t==="pg"?(a===undefined?"(kosong)":q.o[a]):esc(a)||"(kosong)"}<br>${q.t==="ur"?"":`Kunci: ${q.t==="pg"?q.o[q.a]:q.a.join(" / ")}<br>${q.p||""}<br>`}<b>Skor ${r.s[i]} / ${q.w}</b>${S.guru&&q.t!=="pg"?`<div class="kunci">${q.t==="ur"?`Contoh jawaban: ${q.a}<br>${q.p||""}<br><small>${C().ev?.rubrik||RUBRIK_U}</small><br>`:""}Nilai guru (0–${q.w}): <input type="number" min="0" max="${q.w}" data-nil="${i}" value="${E.sk[i]??""}" style="width:80px"></div>`:""}</div>`}).join("")}<div class="bar noprint"><button class="btn alt" data-back>← Daftar bab</button><button class="btn bad" data-redo>Ulangi evaluasi</button></div>`};
+function edEv(E){const d=E.d;if(E.pv)return d.soal.map((q,i)=>`<div class="card"><b>${i+1}.</b> ${gbr(q)}<span class="pre">${q.q}</span>${q.t==="pg"?"<ol type='A'>"+q.o.map(o=>`<li>${o}</li>`).join("")+"</ol>":""}</div>`).join("");
+const f=(g,t,v,area)=>`<label>${t}</label>${area?`<textarea data-g="${g}">${esc(v)}</textarea>`:`<input type="text" data-g="${g}" value="${esc(v)}">`}`;
+return f("kkm","Batas nilai (0–100)",d.kkm)+f("menit","Waktu pengerjaan dalam menit (0 = tanpa batas)",d.menit)+f("rubrik","Rubrik uraian",plain(d.rubrik),1)+`<p>Jumlah soal: <b>${d.soal.length}</b>. Menyimpan perubahan akan mengosongkan jawaban siswa pada evaluasi bab ini.</p>`+
+d.soal.map((q,i)=>`<div class="card" style="margin:12px 0"><b>${i+1}. ${NM[q.t]}</b> ${btn("bn","▲","mini",i)} ${btn("bt","▼","mini",i)} ${btn("bh","Hapus","mini",i)}${f(i+".q","Pertanyaan",plain(q.q),1)}<label>Gambar <input type="file" accept="image/*" data-evfoto="${i}"></label>${q.img?gbr(q)+k("nogbr","Hapus gambar",i):""}${q.t==="pg"?q.o.map((o,j)=>f(i+".o"+j,"Pilihan "+"ABCD"[j],plain(o))).join("")+`<label>Kunci jawaban</label><select data-g="${i}.a">${q.o.map((o,j)=>`<option value="${j}" ${q.a===j?"selected":""}>${"ABCD"[j]}</option>`).join("")}</select>`:q.t==="is"?f(i+".a","Kunci (satu jawaban per baris; kosong = dinilai guru)",q.a.map(plain).join("\n"),1):f(i+".a","Contoh jawaban",plain(q.a),1)}${f(i+".v","Tautan video (opsional)",plain(q.v))}${f(i+".p","Pembahasan",plain(q.p),1)}${f(i+".w","Bobot nilai",q.w)}</div>`).join("")+`<div class="tools">${Object.keys(NM).map(t=>k("soal","➕ "+NM[t],t)).join("")}</div>`}
+document.addEventListener("input",e=>{const t=e.target,g=t.dataset.g;if(g&&S.ed){const[i,f]=g.split(".");if(!f){S.ed.d[i]=i==="rubrik"?esc(t.value):Math.max(0,Math.min(i==="kkm"?100:600,+t.value||0));return}const q=S.ed.d.soal[i];
+if(f==="w")q.w=Math.max(1,+t.value||1);else if(f==="a")q.a=q.t==="pg"?+t.value:q.t==="is"?t.value.split("\n").filter(x=>x.trim()).map(esc):esc(t.value);else if(f[0]==="o")q.o[f[1]]=esc(t.value);else q[f]=esc(t.value)}
+if(t.dataset.nil!==undefined){const n="k3:ev:"+key(),x=st.get(n);t.value===""?delete x.sk[t.dataset.nil]:x.sk[t.dataset.nil]=Math.max(0,Math.min(+t.max,+t.value||0));st.set(n,x)}});
+
+/* ----- aksi ----- */
+function restore(o){const c=o.konten||o;if(o.cetak)meta("_cetak",o.cetak);if(o.siswa){SIS=o.siswa.map(x=>({id:String(x.id).replace(/\W/g,""),nama:nama(x.nama),kelas:nama(x.kelas),absen:+x.absen||0,foto:/^data:image\//.test(x.foto)?x.foto:""}));meta("_siswa",SIS)}if(o.nilai){NIL=o.nilai;for(const a of Object.values(NIL))for(const b of Object.values(a))for(const n in b)b[n]=+b[n]||0;meta("_nilai",NIL)}setSubj(o.subj);setSet(o.set);if(o.subj)meta("_subj",SUBJ);if(o.set)meta("_set",o.set);
+for(const[n,v]of Object.entries(c)){if(!/^[a-z0-9]+-[a-z0-9]+$/.test(n))continue;v.slides?.forEach(s=>{s[0]=nama(s[0]);s[1]=clean(s[1])});
+v.lkpds?.forEach(l=>{for(const f of ["judul","tujuan","alat"])l[f]=clean(l[f]||"");l.langkah=(l.langkah||[]).map(clean);l.blok.forEach(b=>{for(const f of ["l"])if(b[f])b[f]=clean(b[f]);for(const f of ["o","head","rows","kiri","kanan"])if(b[f])b[f]=b[f].map(clean)});l.rubrik=(l.rubrik||[]).map(r=>[clean(r[0])])});
+if(v.ev){v.ev.rubrik=clean(v.ev.rubrik||"");v.ev.kkm=+v.ev.kkm||0;v.ev.menit=+v.ev.menit||0;v.ev.soal.forEach(q=>{q.q=clean(q.q);q.p=clean(q.p||"");q.w=+q.w||1;if(q.o)q.o=q.o.map(clean);q.a=q.t==="pg"?+q.a:q.t==="is"?q.a.map(clean):clean(q.a)})}apply(n,v);persist(n)}
+for(const[n,v]of Object.entries(o.jawaban||{}))if(n.startsWith("k3:"))st.set(n,v)}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-k]");if(!t)return;const a=t.dataset.k,i=t.dataset.i,n=+i;
+if(a==="masuk")return masuk();if(a==="lihatpin"){const h=$(".pin").type==="password";document.querySelectorAll("#lock .pin").forEach(x=>x.type=h?"text":"password");return t.textContent=h?"Sembunyikan PIN":"Tampilkan PIN"}
+if(a==="kunci")return lock();if(a==="set"){if(S.ed)return toast("Simpan atau batalkan editan dulu");return go("set")}
+if(a==="tab"){S.m=i;S.sl=S.q=S.lk=0;return render()}
+if(a==="sadd"||a==="sedit"){const v=await ask("Nama mata pelajaran",a==="sadd"?"":SUBJ[n].n);if(!v)return;a==="sadd"?SUBJ.push({id:uid(),n:v,i:"📘",b:[],ids:[]}):SUBJ[n].n=v;await saveSubj();return render()}
+if(a==="badd"||a==="bedit"){const s=sj(),v=await ask("Judul bab",a==="badd"?"":s.b[n]);if(!v)return;if(a==="badd"){s.b.push(v);s.ids.push(uid())}else s.b[n]=v;await saveSubj();return render()}
+if(a==="bup"||a==="bdn"){const s=sj(),j=n+(a==="bup"?-1:1);if(j<0||j>=s.b.length)return;for(const l of [s.b,s.ids])[l[n],l[j]]=[l[j],l[n]];await saveSubj();return render()}
+if(a==="sdel"||a==="bdel"){const sd=a==="sdel",s=sd?SUBJ[n]:sj();if(!await ask(`Hapus "${sd?s.n:s.b[n]}" beserta seluruh isinya?`,null,"Ya, hapus"))return;
+for(const id of sd?s.ids:[s.ids[n]]){const x=s.id+"-"+id;delete DB[x];delete CONTENT[x];await persist(x)}if(sd)SUBJ.splice(n,1);else{s.b.splice(n,1);s.ids.splice(n,1)}await saveSubj();return render()}
+if(a==="evedit"){S.ed={type:"ev",d:copy({kkm:70,menit:0,rubrik:RUBRIK_U,...C()?.ev,soal:qs()})};return render()}
+if(a==="soal"){S.ed.d.soal.push({t:i,q:"",o:i==="pg"?["","","",""]:undefined,a:i==="pg"?0:i==="is"?[]:"",p:"",w:W[i]});const y=scrollY;render();return scrollTo(0,y)}
+if(a==="nogbr"){delete S.ed.d.soal[n].img;return render()}
+if(a==="ident"){const o={sekolah:$("#ss").value,ta:$("#st").value,judul:$("#sj").value};setSet(o);toast(await meta("_set",o)?"Tersimpan":"Gagal menyimpan");return render()}
+if(a==="ubah"){if(await hash($("#o").value,PIN.salt)!==PIN.h)return toast("PIN lama salah");const p=$("#n1").value;if(!/^\d{6}$/.test(p)||p!==$("#n2").value)return toast("PIN baru harus 6 angka dan sama");await newPin(p);toast("PIN diubah");return render()}
+if(a==="tetap")return toast(await navigator.storage?.persist?.()?"Penyimpanan permanen aktif":"Browser tidak mengizinkan. Lakukan backup rutin.");
+if(a==="backup"){const j={};try{Object.keys(localStorage).filter(x=>x.startsWith("k3:")).forEach(x=>j[x]=st.get(x))}catch(x){}const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify({cetak:await meta("_cetak"),siswa:SIS,nilai:NIL,konten:DB,subj:SUBJ,set:{sekolah:SEKOLAH,ta:TA,judul:JUDUL},jawaban:j})],{type:"application/json"}));l.download="backup-kelas3.json";return l.click()}
+if(a==="hapus"){if(!await ask("Hapus semua hasil edit, mapel/bab buatan, dan jawaban? PIN tetap. Tidak bisa dibatalkan.",null,"Ya, hapus"))return;st.clear();if(db){for(const x of [...Object.keys(DB),"_subj","_set","_draft","_siswa","_nilai","_cetak"])await meta(x,null)}location.reload()}
+if(a==="cetak")window.print()});
+document.addEventListener("change",async e=>{const t=e.target,f=t.files?.[0];if(t.dataset.nil!==undefined)return render();if(!f)return;try{if(t.dataset.evfoto!==undefined){S.ed.d.soal[t.dataset.evfoto].img=await foto(f);render()}
+if("restore" in t.dataset){restore(JSON.parse(await f.text()));toast("Data dipulihkan");render()}}catch(x){toast("File tidak bisa dibaca")}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&locked)masuk()});
+/* draf tersimpan otomatis */
+setInterval(()=>{if(S.ed){hadDraft=true;meta("_draft",{ed:S.ed,s:S.s,b:S.b,m:S.m})}else if(hadDraft){hadDraft=false;meta("_draft",null)}},2000);
+setInterval(()=>{if(locked||S.ed||S.m!=="evaluasi"||S.b===null)return;const n="k3:ev:"+key(),E=st.get(n);if(!E?.end||E.done)return;const s=Math.ceil((E.end-Date.now())/1000);if(s<=0){E.done=true;st.set(n,E);toast("Waktu habis");return render()}if($("#waktu"))$("#waktu").textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},500);
+async function mulai(){if(db){setSet(await meta("_set"));setSubj(await meta("_subj"));await new Promise(ok=>{const c=db.transaction("bab").objectStore("bab").openCursor();c.onsuccess=()=>{const r=c.result;if(!r)return ok();if(r.key[0]!=="_")apply(r.key,r.value);r.continue()}});
+PIN=await meta("_pin")||null;SIS=await meta("_siswa")||[];NIL=await meta("_nilai")||{};const d=await meta("_draft");if(d){S.ed=d.ed;S.s=d.s;S.b=d.b;S.m=d.m;S.guru=true;hadDraft=true}}lock()}
+$(".wrap").style.display="none";
+try{const q=indexedDB.open("k3guru",1);q.onupgradeneeded=()=>q.result.createObjectStore("bab");q.onsuccess=()=>{db=q.result;mulai()};q.onerror=()=>mulai()}catch(x){mulai()}
+</script>
+<style>#cetak{display:none}.hal{display:none}.hal.on{display:block}.tb{overflow-x:auto}.tb input{width:72px}.tb input.lebar{width:180px}select{font:inherit;padding:8px;border-radius:8px}
+.kartu{width:54mm;height:86mm;border:1px solid #234;border-radius:4mm;background:#fff;color:#17302a;text-align:center;overflow:hidden;font-size:9pt;line-height:1.3;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.kartu.besar{width:90mm;height:125mm}.kartu header{background:#1d5fa8;color:#fff;border-bottom:1.5mm solid #f2b134;padding:1mm}.lubang{width:14mm;height:3.5mm;border:1px dashed #fff;border-radius:2mm;margin:1mm auto;background:#fff}
+.kartu .ft{width:22mm;height:28mm;object-fit:cover;margin:2mm auto 1mm;display:block;background:#e4eefa}.kartu table{margin:1mm auto;font-size:7pt;color:#17302a}.kartu td,.kartu th{padding:0 1mm}.lembar{display:flex;flex-wrap:wrap;gap:4mm}.garis{border-bottom:1px solid #555;height:9mm}
+@media print{body.cetak .wrap,body.cetak #ask{display:none!important}body.cetak #cetak{display:block}.hal{display:block!important}textarea{min-height:35mm}@page{@bottom-center{content:"Halaman " counter(page)}}}</style>
+<div id="cetak"></div><datalist id="dsiswa"></datalist>
+<script>
+/* ===== SISWA, NILAI, KARTU, LKPD PER HALAMAN, CETAK ===== */
+const simpanS=async()=>toast(await meta("_siswa",SIS)?"Tersimpan":"Gagal menyimpan"),simpanN=async()=>{if(!await meta("_nilai",NIL))toast("Gagal menyimpan nilai")};
+const nil=(s,m,b)=>NIL[s]?.[m]?.[b]??"",fmt=x=>x===""?"-":String(Math.round(x*100)/100).replace(".",",");
+const rata=(s,m,ids)=>{const a=ids.map(b=>nil(s,m,b)).filter(x=>x!=="");return a.length?a.reduce((x,y)=>x+ +y,0)/a.length:""};
+function setN(s,m,b,v){const o=((NIL[s]??={})[m]??={});v===""?delete o[b]:o[b]=Math.max(0,Math.min(100,+v||0));simpanN()}
+function vid(u){u=plain(u).trim();const y=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);if(y)return `<div class="slide" style="min-height:0;padding:8px"><iframe class="noprint" src="https://www.youtube.com/embed/${y[1]}" title="Video" allowfullscreen></iframe><br><a href="https://youtu.be/${y[1]}" target="_blank" rel="noopener">Video: https://youtu.be/${y[1]}</a></div>`;
+return /^https:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u)?`<video class="noprint" controls src="${esc(u)}" style="max-width:100%"></video><p><a href="${esc(u)}">Video: ${esc(u)}</a></p>`:""}
+const gbr0=gbr;gbr=q=>gbr0(q)+vid(q.v||"");
+lkBody=function(c,v){const inp=(id,x="")=>`<input type="text" data-lk="${id}" value="${esc(v[id])}" aria-label="Jawaban" ${x}>`;let n=0;
+const satu=b=>{if(b.t==="img")return b.src?`<div style="text-align:${b.pos||"center"}"><img class="lkimg" src="${esc(b.src)}" alt="Gambar" style="width:${+b.w||60}%;max-height:90mm;object-fit:contain"></div>`:"";
+if(b.t==="vid")return `<p class="pre">${b.l||""}</p>${vid(b.url||"")}`;
+if(b.t==="grid")return `<div class="tb"><table><tr>${b.head.map(h=>`<th>${h}</th>`).join("")}</tr>${b.rows.map((r,i)=>`<tr><td><b>${r}</b></td>${b.head.slice(1).map((_,j)=>`<td>${inp((b.id||"g")+i+(j+1))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const l=`<label class="pre">${++n}. ${b.l}</label>`;
+if(b.t==="cocok"){const pil=[...b.kanan].sort();return l+b.kiri.map((x,i)=>`<p>${x} → <select data-lk="${b.id}_${i}"><option value="">……………</option>${pil.map(p=>`<option ${v[b.id+"_"+i]===plain(p)?"selected":""}>${p}</option>`).join("")}</select></p>`).join("")}
+if(b.t==="pg")return l+b.o.map((o,i)=>`<label style="font-weight:400"><input type="radio" name="${b.id}" data-lk="${b.id}" value="${i}" ${v[b.id]===String(i)?"checked":""}> ${"ABCDEFGHIJ"[i]}. ${o}</label>`).join("");
+return l+(b.t==="q"?inp(b.id):`<textarea data-lk="${b.id}" aria-label="Jawaban">${esc(v[b.id])}</textarea>`)};
+const manual=c.blok.some(b=>b.t==="hal"),P=[""];let isi="";
+for(const b of c.blok){if(b.t==="hal"){if(isi)P.push(isi);isi="";continue}isi+=satu(b);if(!manual&&!["img","vid"].includes(b.t)){P.push(isi);isi=""}}if(isi)P.push(isi);
+P[0]=`<h3>Tujuan</h3><p class="pre">${c.tujuan||""}</p><h3>Alat dan bahan</h3><p class="pre">${c.alat||""}</p><h3>Langkah kegiatan</h3><ol>${(c.langkah||[]).map(x=>`<li>${x}</li>`).join("")}</ol>`;
+S.hal=Math.min(S.hal||0,P.length-1);return P.map((h,i)=>`<div class="hal ${i===S.hal?"on":""}">${h}</div>`).join("")+`<div class="bar noprint"><button class="btn" data-z="hal" data-i="-1">◀ Sebelumnya</button><b id="nhal">Halaman ${S.hal+1} dari ${P.length}</b><button class="btn" data-z="hal" data-i="1">Selanjutnya ▶</button></div>`};
+const cetak=h=>{$("#cetak").innerHTML=h;document.body.classList.add("cetak");window.print()};
+addEventListener("afterprint",()=>{document.body.classList.remove("cetak");$("#cetak").innerHTML=""});
+const kop=(j,E={})=>`<h2>${j}</h2><p>${esc(SEKOLAH)} · TA ${esc(TA)}</p><p>Nama: ${esc(E.nama)||"…………………………"} &nbsp; Kelas: ${esc(E.kelas)||"………"}<br>Mata pelajaran: ${esc(sj().n)} &nbsp; Bab: ${S.b+1}. ${esc(sj().b[S.b])}<br>Tanggal: ${esc(E.tgl)||"………………"}</p><hr>`;
+const evKey=()=>"k3:ev:"+key(),cari=n=>SIS.find(s=>s.nama.toLowerCase()===String(n).trim().toLowerCase());
+function cetakEv(jenis){const Q=qs(),E=st.get(evKey())||{ans:{},sk:{}},r=score(E,Q),hasil=jenis==="hasil";
+cetak(kop(hasil?"Hasil Evaluasi":jenis==="soal"?"Soal Evaluasi":"Lembar Jawaban",hasil?{...E,kelas:cari(E.nama)?.kelas,tgl:E.tgl}:{})+(hasil?`<h3>Nilai: ${r.n}${r.all?"":" (sementara)"}</h3>`:"")+Q.map((q,i)=>`<div style="break-inside:avoid;margin-bottom:4mm"><b>${i+1}.</b> ${jenis==="lembar"?"":`${gbr(q)}<span class="pre">${q.q}</span>`}${hasil?`<br>Jawaban: ${q.t==="pg"?q.o[E.ans[i]]??"-":esc(E.ans[i])||"-"} (skor ${r.s[i]}/${q.w})`:q.t==="pg"?(jenis==="soal"?`<ol type="A">${q.o.map(o=>`<li>${o}</li>`).join("")}</ol>`:" &nbsp; Ⓐ &nbsp; Ⓑ &nbsp; Ⓒ &nbsp; Ⓓ"):jenis==="lembar"?'<div class="garis"></div>'.repeat(q.t==="ur"?4:1):""}</div>`).join(""))}
+
+/* ----- halaman guru ----- */
+const F={kelas:"",m:0,b:"",cari:""},K={m:[0],b:[0,1,2],nilai:false};
+const z=(a,t,i="",c="mini")=>`<button class="${c}" data-z="${a}" data-i="${i}">${t}</button>`;
+const inN=(s,m,b)=>`<input type="number" min="0" max="100" data-n="${s}|${m}|${b}" value="${nil(s,m,b)}" aria-label="Nilai">`;
+const urut=()=>[...SIS].sort((a,b)=>a.kelas.localeCompare(b.kelas)||a.absen-b.absen||a.nama.localeCompare(b.nama));
+function pSiswa(){return `<h2>Data Siswa</h2><div class="bar">${z("tambah","➕ Tambah siswa",0,"btn")}${z("eks","⬇️ Ekspor CSV (Excel)",0,"btn alt")}<label>Impor CSV (kolom: Nama;Kelas;Absen) <input type="file" accept=".csv" data-csv></label></div><div class="tb"><table><tr><th>Foto</th><th>Nama</th><th>Kelas</th><th>Absen</th><th>Aksi</th></tr>${urut().map(s=>`<tr><td>${s.foto?`<img src="${esc(s.foto)}" alt="" width="44">`:""}<input type="file" accept="image/*" data-fs="${s.id}" style="width:110px" aria-label="Unggah foto"></td>${["nama","kelas","absen"].map(f=>`<td><input type="text" class="${f==="nama"?"lebar":""}" data-s="x" data-sis="${s.id}|${f}" value="${esc(s[f])}" aria-label="${f}"></td>`).join("")}<td>${z("kartu","Kartu",s.id)} ${s.foto?z("hfoto","Hapus foto",s.id):""} ${z("hsis","Hapus",s.id)}</td></tr>`).join("")}</table></div>`}
+const tersaring=()=>urut().filter(s=>(!F.kelas||s.kelas===F.kelas)&&s.nama.toLowerCase().includes(F.cari.toLowerCase()));
+function tabelN(){const m=SUBJ[F.m]||SUBJ[0],cols=m.ids.map((id,i)=>[id,i]).filter(x=>F.b===""||x[1]===+F.b);return `<table><tr><th>No</th><th>Nama Siswa</th>${cols.map(x=>`<th title="${esc(m.b[x[1]])}">Bab ${x[1]+1}</th>`).join("")}<th>Rata-rata</th></tr>${tersaring().map((s,n)=>`<tr><td>${n+1}</td><td style="text-align:left">${esc(s.nama)}</td>${cols.map(x=>`<td>${inN(s.id,m.id,x[0])}</td>`).join("")}<td data-r="${s.id}|${m.id}">${fmt(rata(s.id,m.id,cols.map(x=>x[0])))}</td></tr>`).join("")}</table>`}
+function pNilai(){const m=SUBJ[F.m]||SUBJ[0],sel=(f,o)=>`<select data-fil="${f}" aria-label="Filter ${f}">${o.map(x=>`<option value="${x[0]}" ${String(F[f])===String(x[0])?"selected":""}>${esc(x[1])}</option>`).join("")}</select>`;
+return `<h2>Nilai Harian Siswa</h2><div class="bar">${sel("m",SUBJ.map((s,i)=>[i,s.n]))}${sel("kelas",[["","Semua kelas"],...[...new Set(SIS.map(s=>s.kelas))].map(k=>[k,"Kelas "+k])])}${sel("b",[["","Semua bab"],...m.b.map((n,i)=>[i,"Bab "+(i+1)])])}<input type="text" data-fil="cari" placeholder="Cari nama siswa" value="${esc(F.cari)}" style="width:200px">${z("bab","➕ Bab",0)}${z("eksn","⬇️ CSV",0)}</div><div class="tb" id="tn">${tabelN()}</div>${SIS.length?"":"<p>Tambahkan siswa dulu di menu Data Siswa.</p>"}`}
+function kartu(s){const ms=K.m.map(i=>SUBJ[i]).filter(Boolean);return `<div class="kartu ${K.nilai?"besar":""}"><header><div class="lubang"></div><b>KARTU IDENTITAS SISWA</b><br>SDN 2 KALAPAGUNUNG<br>Tahun Ajaran ${esc(TA)}</header>${s.foto?`<img class="ft" src="${esc(s.foto)}" alt="Foto">`:'<div class="ft">Foto</div>'}<b>${esc(s.nama)}</b><br>Kelas ${esc(s.kelas)} · No. absen ${esc(s.absen)}${K.nilai?`<table><tr><th>Mapel</th>${K.b.map(i=>`<th>B${i+1}</th>`).join("")}<th>Rata</th></tr>${ms.map(m=>{const ids=K.b.map(i=>m.ids[i]);return `<tr><td>${esc(m.n)}</td>${ids.map(b=>`<td>${fmt(nil(s.id,m.id,b))}</td>`).join("")}<td>${fmt(rata(s.id,m.id,ids.filter(Boolean)))}</td></tr>`}).join("")}</table>`:""}</div>`}
+function pKartu(){const s=SIS.find(x=>x.id===S.sid)||urut()[0];if(!s)return "<h2>Kartu Identitas Siswa</h2><p>Tambahkan siswa dulu di menu Data Siswa.</p>";S.sid=s.id;
+const cb=(g,i,t)=>`<label style="display:inline-block;margin:4px 10px 4px 0;font-weight:400"><input type="checkbox" data-kc="${g}" value="${i}" ${K[g].includes(i)?"checked":""}> ${esc(t)}</label>`;
+return `<h2>Kartu Identitas Siswa</h2><div class="bar"><select data-pilih aria-label="Pilih siswa">${urut().map(x=>`<option value="${x.id}" ${x===s?"selected":""}>${esc(x.nama)}</option>`).join("")}</select><label><input type="checkbox" data-kn ${K.nilai?"checked":""}> Tampilkan nilai harian</label>${z("ck1","🖨️ Cetak kartu ini",0,"btn")}${z("ckall","Cetak semua (A4)",0,"btn alt")}${z("siswa","Edit data dan foto",0,"btn alt")}</div>${K.nilai?`<div>${SUBJ.map((m,i)=>cb("m",i,m.n)).join("")}<br>${[...Array(Math.max(...SUBJ.map(m=>m.b.length)))].map((_,i)=>cb("b",i,"Bab "+(i+1))).join("")}</div>`:""}${kartu(s)}${K.nilai?K.m.map(i=>SUBJ[i]).filter(Boolean).map(m=>`<div class="row"><b>${esc(m.n)}</b>${K.b.filter(i=>m.ids[i]).map(i=>`<span class="tb">Bab ${i+1} ${inN(s.id,m.id,m.ids[i])}</span>`).join("")}</div>`).join(""):""}`}
+const PG={siswa:pSiswa,nilai:pNilai,kartu:pKartu};
+const sideA=side;side=function(){sideA();const b=$('#side [data-go="evaluasi"]');if(S.guru)b.insertAdjacentHTML("afterend",[["nilai","📊 Nilai Harian Siswa"],["siswa","🧑‍🎓 Data Siswa"],["kartu","🪪 Kartu Identitas Siswa"]].map(x=>`<button class="${S.m===x[0]?"on":""}" data-z="menu" data-i="${x[0]}">${x[1]}</button>`).join(""));else $('#side [data-k="set"]')?.remove()};
+const render3=render;
+render=function(){$("#dsiswa").innerHTML=SIS.map(s=>`<option value="${esc(s.nama)}">`).join("");
+if(!S.ed&&PG[S.m]){if(S.guru){side();$("#main").innerHTML=PG[S.m]();return}S.m="home"}
+if(!S.ed&&S.m==="set"&&!S.guru)S.m="home";render3();if(S.ed||S.b===null||S.m==="home")return;
+if(S.m==="lkpd"&&lkList().length){$("#main .card").insertAdjacentHTML("beforeend",`<p>Mata pelajaran: <b>${esc(sj().n)}</b><br>Bab ${S.b+1}: <b>${esc(sj().b[S.b])}</b></p>`);$('#main [data-lk="nama"]').setAttribute("list","dsiswa");
+$("#main").insertAdjacentHTML("beforeend",`<div class="bar noprint">${z("selesai","✅ Selesaikan LKPD",0,"btn")}${z("kosong","Kosongkan untuk siswa berikutnya",0,"btn alt")}<select data-arah aria-label="Arah kertas"><option value="portrait">A4 tegak</option><option value="landscape">A4 mendatar</option></select></div>`)}
+if(S.m==="evaluasi"&&qs().length){$("#nm")?.setAttribute("list","dsiswa");const E=st.get(evKey());
+if(E?.done){const s=cari(E.nama),r=score(E,qs());if(s&&r.all&&nil(s.id,sj().id,sj().ids[S.b])==="")setN(s.id,sj().id,sj().ids[S.b],r.n)}
+$("#main").insertAdjacentHTML("beforeend",`<div class="bar noprint">${S.guru?z("cs","🖨️ Cetak Soal","soal")+z("cs","Cetak Lembar Jawaban","lembar"):""}${E?.done?z("cs","Simpan Hasil PDF","hasil")+(S.guru?z("kirim","Kirim nilai ke Nilai Harian"):""):""}</div>`)}};
+const lockA=lock;lock=function(){lockA();S.guru=!!S.ed};
+
+/* ----- aksi ----- */
+window.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t||locked)return;
+if("guru" in t.dataset&&!S.guru){e.stopPropagation();const p=ask("Masukkan PIN untuk Mode Guru","","Buka");$("#ask input").type="password";const v=await p;if(!v)return;if(Date.now()<PIN.sampai)return toast("Terkunci sementara, tunggu sebentar");
+if(await hash(v,PIN.salt)!==PIN.h){if(++PIN.salah%5===0)PIN.sampai=Date.now()+30000;meta("_pin",PIN);return toast("PIN salah")}PIN.salah=0;meta("_pin",PIN);S.guru=true;return render()}
+if("finish" in t.dataset){e.stopPropagation();const Q=qs(),n=evKey(),E=st.get(n),d=document.createElement("div");d.id="ask";d.innerHTML=`<div class="card" style="width:min(520px,100%);max-height:85vh;overflow:auto"><h3>Periksa jawabanmu</h3>${Q.map((q,i)=>{const a=E.ans[i];return `<p><b>${i+1}.</b> ${a===undefined||a===""?'<span class="no">Belum dijawab</span>':q.t==="pg"?q.o[a]:esc(a)}</p>`}).join("")}<button class="btn">Kumpulkan</button> <button class="btn alt">Kembali</button></div>`;document.body.appendChild(d);
+d.onclick=x=>{if(x.target.tagName!=="BUTTON")return;d.remove();if(!x.target.classList.contains("alt")){E.done=true;E.tgl=new Date().toLocaleDateString("id-ID");st.set(n,E);render()}}}},true);
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-z]");if(!t)return;const a=t.dataset.z,i=t.dataset.i;
+if(a==="hal"){const H=document.querySelectorAll("#main .hal");S.hal=Math.max(0,Math.min(H.length-1,S.hal+ +i));H.forEach((h,j)=>h.classList.toggle("on",j===S.hal));$("#nhal").textContent=`Halaman ${S.hal+1} dari ${H.length}`;return}
+if(a==="selesai"){if(!$('#main [data-lk="nama"]').value.trim())return toast("Isi nama siswa dulu");return toast("LKPD selesai dan tersimpan. Serahkan kepada guru.")}
+if(a==="kosong"){if(await ask("Hapus jawaban LKPD ini untuk siswa berikutnya?",null,"Ya, hapus")){st.set(lkKey(lkList()[S.lk]),{});S.hal=0;render()}return}
+if(a==="cs")return cetakEv(i);
+if(a==="kirim"){const E=st.get(evKey()),s=cari(E.nama),r=score(E,qs());if(!s)return toast("Nama tidak ada di Data Siswa");if(!r.all)return toast("Nilai uraian dulu");setN(s.id,sj().id,sj().ids[S.b],r.n);return toast("Nilai "+r.n+" masuk daftar")}
+if(a==="menu"){if(S.ed)return toast("Simpan atau batalkan editan dulu");return go(i)}
+if(a==="siswa")return go("siswa");if(a==="kartu"){S.sid=i;return go("kartu")}
+if(a==="tambah"){const v=await ask("Nama lengkap siswa","");if(!v)return;SIS.push({id:uid(),nama:v,kelas:"III",absen:SIS.length+1,foto:""});await simpanS();return render()}
+if(a==="hfoto"||a==="hsis"){if(!await ask(a==="hfoto"?"Hapus foto siswa ini?":"Hapus siswa ini beserta nilainya?",null,"Ya, hapus"))return;const s=SIS.find(x=>x.id===i);if(a==="hfoto")s.foto="";else{SIS.splice(SIS.indexOf(s),1);delete NIL[i];simpanN()}await simpanS();return render()}
+if(a==="bab"){const m=SUBJ[F.m],v=await ask("Judul bab baru untuk "+m.n,"");if(!v)return;m.b.push(v);m.ids.push(uid());await saveSubj();return render()}
+if(a==="eks"||a==="eksn"){const m=SUBJ[F.m],rows=a==="eks"?[["Nama","Kelas","Absen"],...urut().map(s=>[s.nama,s.kelas,s.absen])]:[["Nama","Kelas",...m.b.map((_,j)=>"Bab "+(j+1)),"Rata-rata"],...tersaring().map(s=>[s.nama,s.kelas,...m.ids.map(b=>nil(s.id,m.id,b)),fmt(rata(s.id,m.id,m.ids))])];
+const l=document.createElement("a");l.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(c=>`"${String(c).replace(/^[=+\-@](?=.)/,"'$&").replace(/"/g,'""')}"`).join(";")).join("\r\n")],{type:"text/csv"}));l.download=a==="eks"?"data-siswa.csv":"nilai-"+m.id+".csv";return l.click()}
+if(a==="ck1")return cetak(kartu(SIS.find(x=>x.id===S.sid)));if(a==="ckall")return cetak(`<div class="lembar">${urut().map(kartu).join("")}</div>`)});
+document.addEventListener("input",e=>{const d=e.target.dataset,v=e.target.value;
+if(d.n){const[s,m,b]=d.n.split("|");setN(s,m,b,v);const c=document.querySelector(`[data-r="${s}|${m}"]`);if(c)c.textContent=fmt(rata(s,m,F.b===""?SUBJ[F.m].ids:[SUBJ[F.m].ids[F.b]]))}
+if(d.sis){const[id,f]=d.sis.split("|");SIS.find(x=>x.id===id)[f]=f==="absen"?+v||0:nama(v);meta("_siswa",SIS)}
+if(d.fil==="cari"){F.cari=v;$("#tn").innerHTML=tabelN()}
+if(d.lk==="nama"){const s=cari(v);if(s){const k=$('#main [data-lk="kelas"]');k.value=s.kelas;const n=lkKey(lkList()[S.lk]),o=st.get(n)||{};o.kelas=s.kelas;st.set(n,o)}}});
+document.addEventListener("change",async e=>{const t=e.target,d=t.dataset;
+if(d.fil&&d.fil!=="cari"){F[d.fil]=t.value;if(d.fil==="m")F.b="";render()}if("pilih" in d){S.sid=t.value;render()}
+if("kn" in d){K.nilai=t.checked;render()}if(d.kc){const l=K[d.kc],i=+t.value;t.checked?l.push(i):l.splice(l.indexOf(i),1);l.sort((a,b)=>a-b);render()}
+if("arah" in d){let s=$("#arah");if(!s){s=document.createElement("style");s.id="arah";document.head.appendChild(s)}s.textContent=`@page{size:A4 ${t.value}}`}
+if(d.n)render();
+const f=t.files?.[0];if(!f)return;try{if(d.fs){SIS.find(x=>x.id===d.fs).foto=await foto(f);await simpanS();render()}
+if("csv" in d){const L=(await f.text()).replace(/^\ufeff/,"").split(/\r?\n/).filter(x=>x.trim()),p=L[0].includes(";")?";":",";let n=0;for(const x of L){const[a,k,ab]=x.split(p).map(c=>nama(c.replace(/^"|"$/g,"")));if(!a||a.toLowerCase()==="nama"||cari(a))continue;SIS.push({id:uid(),nama:a,kelas:k||"III",absen:+ab||SIS.length+1,foto:""});n++}await simpanS();render();toast(n+" siswa diimpor")}}catch(x){toast("File tidak bisa dibaca")}});
+</script>
+<style>#pv{position:fixed;inset:0;background:#667;z-index:25;display:flex}#pv .alat{width:290px;flex:none;overflow:auto;background:var(--card);padding:12px}#pv .alat label{margin:8px 0 2px;font-size:14px}#pv .alat select,#pv .alat input{width:100%}#pv .alat .row select{width:100px}#pv.tutup-panel .alat{display:none}
+#pv .lihat{flex:1;min-width:0;overflow:auto;padding:8px}#info{background:var(--card);border-radius:8px;padding:8px 12px}.krt{width:210mm;min-height:297mm;background:#fff;margin:auto;position:relative}#batas{position:absolute;left:0;right:0;border-top:2px dashed #c00;color:#c00;font:12px Arial;text-align:right}
+@media(max-width:760px){#pv{flex-direction:column}#pv .alat{width:auto;max-height:45vh}}
+.lbr{--ink:#000;--line:#777;--pri2:#eee;--mut:#444;--card:#fff;color:#000;print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+.lbr h2{font-size:1.25em;margin:0;font-weight:var(--jd)}.lbr h3{font-size:1.05em;margin:var(--par) 0;font-weight:var(--jd)}.lbr b,.lbr th{font-weight:var(--jd)}.lbr p,.lbr ol{margin:var(--par) 0}.lbr label{margin:var(--par) 0;display:block;font-weight:inherit}.lbr .kop{border-bottom:2px solid #000;padding-bottom:1.5mm;margin-bottom:var(--soal);line-height:calc(1.25em + var(--id))}
+.lbr .isi{column-gap:7mm}.lbr .hal,.lbr .s{display:block!important;break-inside:avoid;margin-bottom:var(--soal)}.lbr table{width:100%;margin:var(--par) 0;break-inside:avoid}.lbr td,.lbr th{padding:.8mm 1.5mm;height:var(--t)}
+.lbr img{max-width:100%!important;max-height:var(--g)!important;width:auto!important;object-fit:contain}.lbr .opsi,.lbr .ops span{display:inline-block;margin:0 4mm .5mm 0}.lbr .tl{display:inline-block;min-width:30mm;border-bottom:1px dotted #000}td .tl{min-width:0;border:0}
+.lbr .gr{min-height:calc(var(--l)*var(--t));background:repeating-linear-gradient(transparent 0 calc(var(--t) - 1px),#999 calc(var(--t) - 1px) var(--t));white-space:pre-wrap;line-height:var(--t)}
+@media print{body.satu>*:not(#pv){display:none!important}body.satu{background:#fff}body.satu #pv{position:static;display:block;background:none}body.satu #pv .alat,body.satu .kendali,body.satu #info,body.satu #batas{display:none!important}body.satu #pv .lihat{overflow:visible;padding:0}body.satu .krt{zoom:1!important;padding:0!important;width:auto;min-height:0;margin:0}body.satu .lbr{margin:0}}</style>
+<script>
+/* ===== CETAK 1 LEMBAR A4 ===== */
+let JOB=null;
+const kop1=(j,E={})=>`<div class="kop"><h2>${j}</h2>${esc(SEKOLAH)} · TA ${esc(TA)}<br>Nama: ${esc(E.nama)||"………………………………"} &nbsp; Kelas: ${esc(E.kelas)||"………"} &nbsp; Tanggal: ${esc(E.tgl)||"………………"}<br>Mata Pelajaran: ${esc(sj().n)} &nbsp; Bab ${S.b+1}: ${esc(sj().b[S.b])}</div>`;
+function isiLkpd(){const c=lkList()[S.lk],v=st.get(lkKey(c))||{},d=document.createElement("div"),h=S.hal;d.innerHTML=lkBody(c,v);S.hal=h;
+d.querySelectorAll(".bar,iframe,video").forEach(x=>x.remove());d.querySelectorAll(".slide").forEach(x=>x.className="");
+d.querySelectorAll("input,textarea,select").forEach(x=>{const s=document.createElement(x.tagName==="TEXTAREA"?"div":"span");
+if(x.type==="radio"){s.textContent=x.hasAttribute("checked")?"● ":"○ ";x.parentNode.className="opsi"}else{s.className=x.tagName==="TEXTAREA"?"gr":"tl";s.textContent=x.tagName==="SELECT"?(x.querySelector("option[selected]")?.value||""):x.value}x.replaceWith(s)});
+return{kop:kop1("LKPD: "+c.judul,v),isi:d.innerHTML}}
+function isiEv(j){const Q=qs(),E=st.get(evKey())||{ans:{},sk:{}},r=score(E,Q),H=j==="hasil";
+return{kop:kop1(H?`Hasil Evaluasi — Nilai: ${r.n}${r.all?"":" (sementara)"}`:j==="soal"?"Evaluasi":"Lembar Jawaban Evaluasi",H?{...E,kelas:cari(E.nama)?.kelas}:{}),
+isi:Q.map((q,i)=>`<div class="s"><b>${i+1}.</b> ${j==="lembar"?"":`${gbr(q)}<span class="pre">${q.q}</span>`}${H?`<br>Jawaban: <b>${q.t==="pg"?q.o[E.ans[i]]??"-":esc(E.ans[i])||"-"}</b> (skor ${r.s[i]}/${q.w})`:q.t==="pg"?(j==="soal"?`<div class="ops">${q.o.map((o,k)=>`<span>${"ABCD"[k]}. ${o}</span>`).join("")}</div>`:" &nbsp; Ⓐ &nbsp; Ⓑ &nbsp; Ⓒ &nbsp; Ⓓ"):`<div class="gr" style="${q.t==="is"?"--l:var(--li)":""}"></div>`}</div>`).join("")}}
+/* ===== PENGATURAN CETAK (A4 tegak) ===== */
+const AWAL={lkpd:{u:12,f:"Arial",ls:1.3,soal:2.5,par:1,ma:10,mb:10,mi:12,mk:10,id:1,img:45,tebal:400,judul:700,l:3,li:1,t:7,kol:"auto"}};
+AWAL.evaluasi={...AWAL.lkpd,u:11,l:2};
+let CS={},jenis="lkpd",P=null,muat=true;
+/* [kunci, label, min, maks, langkah] atau [kunci, label, pilihan] */
+const ATUR=[["f","Jenis huruf",["Arial","Calibri","Verdana","Times New Roman","Comic Sans MS","Nunito"].map(x=>[x,x])],["ls","Jarak antarbaris",1,2,.05],["soal","Jarak antarsoal (mm)",0,12,.5],["par","Jarak antarparagraf (mm)",0,8,.5],["ma","Margin atas (mm)",5,30,1],["mb","Margin bawah (mm)",5,30,1],["mi","Margin kiri (mm)",5,30,1],["mk","Margin kanan (mm)",5,30,1],["id","Jarak baris identitas (mm)",0,8,.5],["img","Tinggi gambar maksimal (mm)",15,120,5],["tebal","Huruf isi",[[400,"Normal"],[700,"Tebal"]]],["judul","Judul dan nomor",[[700,"Tebal"],[400,"Normal"]]],["l","Baris jawaban uraian",1,8,1],["li","Baris jawaban isian",1,3,1],["t","Tinggi ruang tiap baris (mm)",5,14,.5],["kol","Kolom",[["auto","Otomatis"],["1","1 kolom"],["2","2 kolom"]]]];
+function gaya(){const L=$("#pv .lbr"),K=$("#pv .krt"),w=210-P.mi-P.mk;K.style.padding=`${P.ma}mm ${P.mk}mm ${P.mb}mm ${P.mi}mm`;
+L.style.cssText=`width:${w}mm;font-family:"${P.f}",Arial,sans-serif;font-size:${P.u}pt;line-height:${P.ls};font-weight:${P.tebal};--soal:${P.soal}mm;--par:${P.par}mm;--id:${P.id}mm;--g:${P.img}mm;--jd:${P.judul};--l:${P.l};--li:${P.li};--t:${P.t}mm`;
+const isi=L.querySelector(".isi"),maks=(297-P.ma-P.mb-3)*96/25.4;let h=0;
+for(const k of P.kol==="auto"?[1,2]:[+P.kol]){isi.style.columnCount=k;const lebar=(w*96/25.4-(k-1)*26)/k+2,pas=[...isi.querySelectorAll("table,img")].every(e=>e.offsetWidth<=lebar);h=L.offsetHeight;if(h<=maks&&pas){muat=true;break}muat=false}
+$("#info").innerHTML=muat?`<b class="ok">Muat 1 lembar A4</b>`:`<b class="no">Peringatan: tidak muat 1 halaman (perkiraan ${Math.max(2,Math.ceil(h/maks))} halaman).</b> Kecilkan huruf, spasi, gambar, atau ruang jawaban, atau tekan Paskan 1 lembar.`;
+let a=$("#arah");if(!a){a=document.createElement("style");a.id="arah"}document.body.appendChild(a);a.textContent=`@media print{@page{size:A4 portrait;margin:${P.ma}mm ${P.mk}mm ${P.mb}mm ${P.mi}mm;@bottom-center{content:none}}}`;
+$("#batas").style.top=297-P.mb+"mm";$("#batas").hidden=muat;K.style.zoom=Math.min(1,($("#pv .lihat").clientWidth-16)/(210*96/25.4));
+document.querySelectorAll("#pv [data-c]").forEach(x=>x.value=P[x.dataset.c])}
+/* kecilkan bertahap sampai muat; soal tidak pernah dibuang, huruf minimal 10 pt */
+function paskan(){const langkah=[["u",11,1],["par",.5,.5],["soal",1,.5],["l",2,1],["ls",1.15,.05],["img",30,5],["t",6,.5],["u",10,1],["ma",8,1],["mb",8,1],["mi",8,1],["mk",8,1]];gaya();
+for(const[k,min,s]of langkah)while(!muat&&P[k]>min){P[k]=Math.max(min,+(P[k]-s).toFixed(2));gaya()}}
+async function pratinjau(job){jenis=S.m==="lkpd"?"lkpd":"evaluasi";CS=await meta("_cetak")||CS;P={...AWAL[jenis],...CS[jenis]};$("#pv")?.remove();
+const d=document.createElement("div");d.id="pv";const b=(p,t,c="")=>`<button class="btn ${c}" data-p="${p}">${t}</button>`;
+d.innerHTML=`<div class="alat"><b>Pengaturan Cetak ${jenis==="lkpd"?"LKPD":"Evaluasi"}</b><label>Ukuran huruf (pt)</label><div class="row">${b("min","−","alt")}<select data-c="u">${[9,10,11,12,13,14,15,16].map(x=>`<option value="${x}">${x} pt</option>`).join("")}</select>${b("plus","+","alt")}</div>
+${ATUR.map(a=>`<label>${a[1]}</label>`+(Array.isArray(a[2])?`<select data-c="${a[0]}">${a[2].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`:`<input type="number" data-c="${a[0]}" min="${a[2]}" max="${a[3]}" step="${a[4]}">`)).join("")}
+<div class="row">${b("pas","Paskan 1 lembar","alt")}${b("terap","Terapkan","alt")}${S.guru?b("simpan","💾 Simpan Pengaturan")+b("awal","Kembalikan ke Pengaturan Awal","alt"):""}</div></div>
+<div class="lihat"><div class="bar kendali">${b("cetak","🖨️ Cetak / Simpan PDF")}${b("panel","⚙️ Pengaturan","alt")}${b("tutup","Tutup","alt")}</div><p id="info" role="status"></p><div class="krt"><div class="lbr">${job.kop}<div class="isi">${job.isi}</div></div><div id="batas">batas halaman 1</div></div></div>`;
+document.body.appendChild(d);document.body.classList.add("satu");
+d.querySelectorAll("iframe,video").forEach(x=>x.remove());await Promise.all([...d.querySelectorAll("img")].map(i=>i.decode?.().catch(()=>{})));
+d.oninput=d.onchange=e=>{const k=e.target.dataset.c;if(!k)return;const a=ATUR.find(x=>x[0]===k),v=e.target.value;if(a&&!Array.isArray(a[2])){if(v===""||(e.type==="input"&&(+v<a[2]||+v>a[3])))return;P[k]=Math.max(a[2],Math.min(a[3],+v))}else P[k]=["f","kol"].includes(k)?v:+v;gaya()};
+d.onclick=async e=>{const p=e.target.dataset.p;if(!p)return;
+if(p==="min"||p==="plus"){P.u=Math.max(9,Math.min(16,P.u+(p==="plus"?1:-1)));gaya()}
+if(p==="pas"){paskan();if(!muat)toast("Isi terlalu banyak. Kurangi atau bagi menjadi dua.")}
+if(p==="awal"){P={...AWAL[jenis]};delete CS[jenis];await meta("_cetak",CS);gaya();toast("Pengaturan awal dipakai")}
+if(p==="simpan"){CS[jenis]={...P};toast(await meta("_cetak",CS)?"Pengaturan cetak tersimpan":"Gagal menyimpan");gaya()}
+if(p==="terap"){gaya();d.classList.add("tutup-panel")}if(p==="panel"){d.classList.toggle("tutup-panel");gaya()}
+if(p==="cetak"){gaya();if(muat||await ask("Isi tidak muat 1 halaman. Semua soal tetap dicetak pada lebih dari 1 lembar. Lanjutkan?",null,"Tetap cetak"))window.print()}
+if(p==="tutup"){d.remove();document.body.classList.remove("satu");$("#arah")?.remove()}};
+if(CS[jenis])gaya();else paskan()}
+window.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||locked)return;const lk=t.dataset.k==="cetak",ev=t.dataset.z==="cs";if(!lk&&!ev)return;e.stopPropagation();pratinjau(lk?isiLkpd():isiEv(t.dataset.i))},true);
+const render4=render;render=function(){$("#pv")?.remove();document.body.classList.remove("satu");render4();$("#main [data-arah]")?.remove()};
+</script>
+</body></html>

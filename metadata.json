@@ -1,0 +1,6 @@
+{
+  "name": "Media Kelas III",
+  "description": "Aplikasi media pembelajaran Kelas III SD dengan materi slide presentasi, LKPD interaktif, evaluasi otomatis, manajemen siswa, nilai harian, dan cetak PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
